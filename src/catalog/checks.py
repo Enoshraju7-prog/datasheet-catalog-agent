@@ -29,6 +29,10 @@ def _src(f: Fact) -> str:
     return f"{f.file} p.{f.page}" + (f" row {f.row}" if f.row else "")
 
 
+def val_of(vals: dict, field: str):
+    return vals[field].value if field in vals else None
+
+
 def verify(facts: list[Fact], relations: list[Relation], sheets: dict, titles: dict[str, str]) -> list[Finding]:
     by = defaultdict(dict)  # product -> field -> fact (first value wins; duplicates are checked in build)
     for f in facts:
@@ -59,7 +63,10 @@ def verify(facts: list[Fact], relations: list[Relation], sheets: dict, titles: d
             if isinstance(v, (int, float)) and not lo <= v <= hi:
                 add("warning", pid, field, f"{v} is outside the plausible range {lo}..{hi}", "Check the reading",
                     _src(vals[field]))
-        # 4. key fields per kind
+        # 4. key fields per kind (no kind = no Device Type row: say so, and the kind-based checks are skipped)
+        if kind is None:
+            add("gap", pid, "kind", "Kind unknown: no Device Type or Manufacturer row, so the key-field checks "
+                "for this product were skipped", "Add the kind in corrections.csv", vals["product"].file)
         for field in REQUIRED.get(kind, []):
             if field not in vals:
                 add("gap", pid, field, "Not stated in the datasheet",
@@ -69,7 +76,7 @@ def verify(facts: list[Fact], relations: list[Relation], sheets: dict, titles: d
             add("warning", pid, "lifecycle", "End of life", "Show with a warning; do not recommend for new designs",
                 _src(vals["lifecycle"]))
         # 7. a headline number that may need optional hardware
-        summary = vals["summary"].value
+        summary = val("summary") or ""
         if val("tops") is not None and "dGPU" in summary:
             add("warning", pid, "tops", f"{val('tops')} TOPS on a product described '{_dgpu_phrase(summary)}'. "
                 "The datasheet does not say whether this number needs the optional discrete GPU",
@@ -123,7 +130,7 @@ def _system_vs_module(by, relations, titles) -> list[Finding]:
         if vals.get("kind") and vals["kind"].value == "Module" and "module_family" in vals:
             family_members[vals["module_family"].value].append(pid)
     for pid, vals in by.items():
-        if vals["kind"].value != "Partner system":
+        if val_of(vals, "kind") != "Partner system":
             continue
         rel, via = built_on.get(pid), "built on"
         if rel and rel.target_id and not rel.target_id.startswith("family:"):

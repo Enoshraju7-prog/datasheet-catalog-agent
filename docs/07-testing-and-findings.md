@@ -9,7 +9,7 @@
 | Check | What it proves | Result |
 |---|---|---|
 | **Golden values** ([`evals/golden_values.csv`](../evals/golden_values.csv)) | 44 values I read by hand from the PDFs, chosen to hit the traps (Super mode, sparse/dense, TTP vs air, "not stated", ranges, the 22 vs 32 conflict) | **44 / 44** (`uv run check-catalog`) |
-| **Tests** ([`tests/`](../tests)) | Parsers refuse wrong units; summary never overrides the table; unknown attributes are kept; conflicts are caught; same PDFs → same catalog; no AI import in the pipeline; tools return sources | **28 passing** (`uv run pytest`) |
+| **Tests** ([`tests/`](../tests)) | Parsers refuse wrong units; summary never overrides the table; unknown attributes are kept; conflicts are caught; other layouts are skipped and reported, never a crash; same PDFs → same catalog; no AI import in the pipeline; tools return sources | **43 passing** (`uv run pytest`) |
 | **Agent runs** ([`demo/answers.md`](../demo/answers.md)) | The 5 demo queries, end to end, with the grounding check | **5 / 5** correct, no ungrounded numbers |
 
 **"Not stated" is a golden value too.** For example, the original Jetson Nano prints no TOPS. The catalog must stay
@@ -35,19 +35,25 @@ empty there, and the scorer fails if it guesses.
 
 From testing on 9 Dec, in the terminal and in Claude Desktop:
 
-| Finding | Seen in | Why it matters |
-|---|---|---|
-| 24 V on a 12–24 V input was treated as a plain fit | Terminal, Q1 | It's at the very edge: should be "possible, check" |
-| The single-Ethernet-port reasoning appears only sometimes | Terminal, Q1 | It depends on whether the model asks for the full product |
-| Answers had no (file p.N) citations | Claude Desktop, Q2 | The client's own writing style beat our rule |
-| "275 sparse ≈ 138 dense" appeared in an answer | Claude Desktop, Q2 | It's a rule of thumb in **our** caveat text, not a datasheet value |
-| About 22 KB of tool output for one comparison | Claude Desktop, Q2 | Fine for 20 products, slow and costly for 2,000 |
-| Higher power (75 W) presented as a plus for a hot factory | Terminal, Q2 | More power also means more heat; the answer should say both |
-| Q5 called the IGX dGPU warning a "TOPS basis" warning | Terminal, Q5 | Small, but a mislabelled caveat |
+| Finding | Seen in | Why it matters | v2 |
+|---|---|---|---|
+| 24 V on a 12–24 V input was treated as a plain fit | Terminal, Q1 | It's at the very edge: say "no margin" | ✅ |
+| The single-Ethernet-port reasoning appears only sometimes | Terminal, Q1 | It depends on whether the model asks for the full product | ✅ |
+| Answers had no (file p.N) citations | Claude Desktop, Q2 | The client's own writing style beat our rule | ✅ |
+| "275 sparse ≈ 138 dense" appeared in an answer | Claude Desktop, Q2 | It's a rule of thumb in **our** caveat text, not a datasheet value | ✅ |
+| About 22 KB of tool output for one comparison | Claude Desktop, Q2 | Fine for 20 products, slow and costly for 2,000 | ✅ |
+| "Show me where" got only "p.1" | Terminal, Q3 | The question asked for the exact place | ✅ |
+| 8 calls wasted on invented field names | Terminal, Q5 | Cost and speed | ✅ |
+| Review findings called "datasheet entries", no next step | Terminal, Q4 | They are our own checks, and the sales rep needs the action | ✅ |
+| Higher power (75 W) presented as a plus for a hot factory | Terminal, Q2 | More power also means more heat; the answer should say both | ⬜ |
+| Q5 called the IGX dGPU warning a "TOPS basis" warning | Terminal, Q5 | Small, but a mislabelled caveat | ✅ (correct in later runs) |
 
-Every number in every answer was still correct. These are about judgement and presentation, and each one has a fix
-in [Limits & v2](08-limits-and-v2.md).
+Every number in every answer was still correct. These are about judgement and presentation. v2 fixed them in the
+tools (so every client gets the fix) and in the rules; see [Limits & v2](08-limits-and-v2.md).
+
+**Also found in a real NVIDIA datasheet:** the public AGX Orin Series technical brief crashed the v1 run and leaked one
+paragraph in as a spec row. v2 skips unknown layouts and lists them on Review; three tests build PDFs in other layouts.
 
 ## AI spend
 
-All agent testing so far, logged in `runs/llm-calls.jsonl`: about **$0.26**. The pipeline costs nothing to run.
+All agent testing so far (v1 and v2), logged in `runs/llm-calls.jsonl`: about **$0.54**. The pipeline costs nothing to run.

@@ -13,6 +13,11 @@
 7. **Do they want price, stock or lead time in the agent?** That needs their store or ERP data, not datasheets.
 8. **Which generic chatbot vendor are we up against,** and what did it show them?
 9. **When the agent can't answer, where should the hand-off go:** applications engineering, a form, or sales?
+10. **What should website customers see, compared with their Sales team?** For example: are datasheet conflicts
+    (Review sheet) internal only, and are EOL products shown to customers with a warning?
+11. **Which product family should go first** in a pilot, and who on their side can grade answers (pass or fail)?
+12. **Can their applications engineers spend 30 minutes "grilling" the agent** with their hardest recent questions,
+    before the demo or right after it?
 
 ## My assumptions
 
@@ -26,3 +31,4 @@
 | EOL products stay in the catalog, flagged, never recommended | Customers still ask about them | One filter change |
 | Price, stock and lead time are out of scope | They aren't in the datasheets (except one $249 dev kit price) | Join their ERP/store data by part number |
 | English only | All datasheets are in English | — |
+| Customers and Sales see the same answers | No rule for different audiences was given | Scope what each audience sees (question 10) |

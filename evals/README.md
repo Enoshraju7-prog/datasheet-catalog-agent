@@ -11,3 +11,13 @@ How to fill it (by hand, from the PDFs — never from the catalog):
 4. Write your name in `checked_by`. Rows without a name are not scored.
 
 Then run `uv run check-catalog`.
+
+# Agent eval: does the agent answer correctly?
+
+`agent_questions.json` holds 13 questions in Rapidflare's six query types (Selection, Enumeration, Compare, Spec lookup
+with source, Absence, Multi-step). Each lists what a correct answer must contain: the products, the numbers (taken from
+the catalog), the caveat words, and things it must never say. `uv run eval-agent` asks each question 3 times and checks
+every answer **in code** (no AI judge). A run passes only if every check passes, there is a source, and no number in the
+answer is missing from the tool results. Failures are sorted into: no usable answer, missed products, named the wrong
+product, wrong spec value, no source. Result: [`agent_eval_report.md`](agent_eval_report.md); every answer and tool call
+is saved in `runs/eval-*.json` for debugging.

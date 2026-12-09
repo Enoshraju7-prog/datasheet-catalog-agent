@@ -7,14 +7,14 @@ from __future__ import annotations
 
 import argparse
 import csv
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from .link import link, table_relations
 from .fields import Field, load_fields
 from .model import CONFIG, ROOT, Datasheet, Fact, Finding, Relation
 from .parse import ParseError, parse, to_number
-from .read_pdf import read_pdf
+from .read_pdf import HEADER, read_pdf, recognised
 from .summary import summary_facts, summary_relations
 from .checks import verify
 
@@ -28,6 +28,7 @@ class Catalog:
     facts: list[Fact]
     relations: list[Relation]
     findings: list[Finding]
+    skipped: list[str] = field(default_factory=list)  # PDFs in a layout we cannot read (listed on Review)
 
     def titles(self) -> dict[str, str]:
         return {pid: s.title for pid, s in self.sheets.items()}
@@ -142,12 +143,19 @@ def build(pdf_dir: Path) -> Catalog:
     fields = load_fields()
     by_attribute = {f.attribute: f for f in fields if f.attribute}
     findings: list[Finding] = []
-    sheets, facts, relations = {}, [], []
+    sheets, facts, relations, skipped = {}, [], [], []
     paths = sorted(pdf_dir.glob("*.pdf"))
     if not paths:
         raise FileNotFoundError(f"No PDFs in {pdf_dir}")
     for path in paths:
         sheet = read_pdf(path)
+        if not recognised(sheet):  # a different layout: report it and go on; one odd file never stops the run
+            skipped.append(sheet.file)
+            findings.append(Finding("warning", sheet.title or sheet.file, "",
+                                    f"Layout not recognised: no '{' | '.join(HEADER)}' table on any of its "
+                                    f"{sheet.pages} page(s). Skipped; this file is NOT in the catalog.",
+                                    "Read it by hand, or add a reader for this layout", sheet.file))
+            continue
         sheets[sheet.product] = sheet
         findings += [Finding("warning", sheet.title or sheet.file, "", p, "Check this page by hand", sheet.file)
                      for p in sheet.problems]
@@ -163,7 +171,7 @@ def build(pdf_dir: Path) -> Catalog:
     findings += verify(facts, relations, sheets, titles)
     order = {"conflict": 0, "warning": 1, "gap": 2, "info": 3}
     findings.sort(key=lambda f: (order[f.severity], f.product, f.field))
-    return Catalog(fields, sheets, facts, relations, findings)
+    return Catalog(fields, sheets, facts, relations, findings, skipped)
 
 
 def main() -> None:
@@ -178,7 +186,8 @@ def main() -> None:
     sev: dict[str, int] = {}
     for f in catalog.findings:
         sev[f.severity] = sev.get(f.severity, 0) + 1
-    print(f"Read {len(catalog.sheets)} PDFs -> {len(catalog.sheets)} products, "
+    skipped = f" ({len(catalog.skipped)} skipped: layout not recognised)" if catalog.skipped else ""
+    print(f"Read {len(catalog.sheets) + len(catalog.skipped)} PDFs -> {len(catalog.sheets)} products{skipped}, "
           f"{sum(f.value is not None for f in catalog.facts)} values (each with file + page), "
           f"{len(catalog.relations)} relations")
     print("Review findings:", ", ".join(f"{n} {s}" for s, n in sev.items()) or "none")

@@ -38,16 +38,30 @@ How to read it in one minute:
 
 <!-- fig: three-questions -->
 
-Each one is a different type. The answers are the agent's real, recorded output, with the tools it called and the cost:
+Each one is a different type. Four of the type names are the ones Rapidflare uses in its own Jetson benchmark
+(Rapidbench: Selection, Compare, Absence, Multi-step); the fifth, "where is it in the datasheet", is the third pain
+point in the sales rep's message. The answers are the agent's real, recorded output, with the tools it called and the cost:
 **[read the 5 answers →](../demo/answers.md)**
 
 | # | Type | The question | What it proves |
 |---|---|---|---|
-| 1 | Fit | Fanless box, -20 °C, 24 V supply, 2 PoE cameras | One confirmed fit (Vecow EAC-2100); near-misses named with the missing value; the EOL box not recommended |
+| 1 | Selection | Fanless box, -20 °C, 24 V supply, 2 PoE cameras | One confirmed fit (Vecow EAC-2100); near-misses named with the missing value; the EOL box not recommended |
 | 2 | Compare | AGX Orin 64GB vs AGX Orin Industrial for a factory robot | Same hardware, different heat and power limits; warns the TOPS numbers aren't on the same basis |
-| 3 | Source | Does the Orin Nano 8GB give 67 TOPS at 15 W? | No: 40 TOPS at up to 15 W; 67 TOPS needs Super mode, up to 25 W; page and row given |
-| 4 | Conflict | NRU-120S TOPS vs its AGX Xavier module | Catches 22 vs 32 TOPS between two datasheets and says to ask |
-| 5 | Unknown | Price and lead time of the IGX Orin 700 | "Not stated in the datasheet", no invented price |
+| 3 | Spec lookup + source | Does the Orin Nano 8GB give 67 TOPS at 15 W? | No: 40 TOPS at up to 15 W; 67 TOPS needs Super mode, up to 25 W; page and row given |
+| 4 | Multi-step | NRU-120S TOPS vs its AGX Xavier module | Catches 22 vs 32 TOPS between two datasheets and says to ask |
+| 5 | Absence | Price and lead time of the IGX Orin 700 | "Not stated in the datasheet", no invented price |
+
+## How we would roll it out
+
+They named two kinds of user: customers on the website, and their own Sales team. Roll out in that order, the
+reverse way round:
+
+1. **Week 1: one product family, internal only.** Their applications engineers "grill the agent" for 30 minutes
+   with their hardest real questions. That call is the first evaluation.
+2. **Pilot: their Sales team and applications engineers.** Every wrong or weak answer becomes a test question and a
+   fix (a registry line, a correction or a tool change). The pass rate is measured before anyone else sees it.
+3. **Distributors**, then **the website**, once the scores hold. Decide per audience what they see: for example,
+   Review conflicts may stay internal while EOL warnings show to everyone.
 
 ## A 30-minute call
 
@@ -65,6 +79,10 @@ Each one is a different type. The answers are the agent's real, recorded output,
 → **A chatbot answers from text it found.** Our agent answers from a checked catalog, and every number must come from a tool result.
 → **A chatbot can't tell you when two datasheets disagree.** Our Review sheet does, before any customer asks.
 → **Their engineers can fix a value once** (corrections file) and every rebuild keeps it.
+→ **The data matters more than the model.** Rapidflare's own Jetson benchmark (Rapidbench, Nov 2026) puts general
+  models at roughly 17% with no tools and 48% with web search, against about 92% with a structured catalog. This demo
+  shows the same thing on a small scale: a cheap model (GPT-5 mini) answers correctly because the catalog and the
+  tools do the hard work.
 
 ## Known limits (say them before they ask)
 

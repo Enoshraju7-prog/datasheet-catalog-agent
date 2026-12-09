@@ -15,7 +15,7 @@ from agent.llm import chat
 from agent.prompt import INSTRUCTIONS
 
 MAX_STEPS = 8          # a bounded loop: the agent cannot call tools forever
-MAX_TOOL_CHARS = 12000  # long tool results are cut, and the model is told so
+MAX_TOOL_CHARS = 80000  # about 20k tokens: a guard against a runaway reply, never a silent cut (see fit_result)
 
 _FILTER = {"type": "object", "properties": {
     "field": {"type": "string", "description": "field id from list_fields"},
@@ -30,7 +30,7 @@ def _tool(fn, params: dict, required: list[str]) -> dict:
 
 
 TOOLS = [
-    _tool(tools.list_fields, {}, []),
+    _tool(tools.list_fields, {"field": {"type": "string"}}, []),
     _tool(tools.find_products, {"filters": {"type": "array", "items": _FILTER},
                                 "kind": {"type": "string", "enum": ["Module", "Developer kit", "Board kit",
                                                                    "Partner system"]}}, ["filters"]),
@@ -38,9 +38,9 @@ TOOLS = [
     _tool(tools.compare_products, {"names": {"type": "array", "items": {"type": "string"}},
                                    "fields": {"type": "array", "items": {"type": "string"}}}, ["names"]),
     _tool(tools.get_source, {"product": {"type": "string"}, "field": {"type": "string"}}, ["product", "field"]),
-    _tool(tools.search_text, {"query": {"type": "string"}}, ["query"]),
-    _tool(tools.review_findings, {"severity": {"type": "string",
-                                               "enum": ["conflict", "warning", "gap", "info"]}}, []),
+    _tool(tools.search_text, {"query": {"type": "string"}, "offset": {"type": "integer"}}, ["query"]),
+    _tool(tools.review_findings, {"severity": {"type": "string", "enum": ["conflict", "warning", "gap", "info"]},
+                                  "product": {"type": "string"}}, []),
 ]
 FUNCTIONS = {t["function"]["name"]: getattr(tools, t["function"]["name"]) for t in TOOLS}
 
@@ -71,9 +71,7 @@ def ask(question: str) -> Run:
                 result = FUNCTIONS[call.function.name](**args)
             except Exception as exc:  # a bad call is shown to the model so it can retry with better arguments
                 args, result = call.function.arguments, {"error": f"{type(exc).__name__}: {exc}"}
-            text = json.dumps(result, ensure_ascii=False, default=str)
-            if len(text) > MAX_TOOL_CHARS:
-                text = text[:MAX_TOOL_CHARS] + ' ... [cut: ask a narrower question or pass fields]'
+            text = fit_result(json.dumps(result, ensure_ascii=False, default=str))
             run.steps.append({"tool": call.function.name, "args": args, "result_chars": len(text)})
             run.evidence += "\n" + text
             messages.append({"role": "tool", "tool_call_id": call.id, "content": text})
@@ -85,6 +83,15 @@ def ask(question: str) -> Run:
         run.answer = message.content or "I could not finish. Please ask a narrower question."
     run.ungrounded = ungrounded_numbers(run.answer, run.evidence)
     return run
+
+
+def fit_result(text: str) -> str:
+    """Accuracy rule: never hand the model a partial list it could mistake for the whole one. A reply over the guard
+    is replaced by an explicit error that asks for a narrower call; it is never cut mid-data."""
+    if len(text) <= MAX_TOOL_CHARS:
+        return text
+    return json.dumps({"error": f"result too large ({len(text):,} characters). Nothing was returned, so do not "
+                                "answer from it: ask for fewer products, pass fields=[...], or narrow the filters."})
 
 
 def ungrounded_numbers(answer: str, evidence: str) -> list[str]:

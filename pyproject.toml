@@ -19,6 +19,7 @@ catalog-mcp = "agent.mcp_server:main"
 ask = "agent.agent:main"
 demo = "agent.demo:main"
 eval-agent = "evals.agent_eval:main"
+ingest = "agent.ingest:main"
 
 [dependency-groups]
 dev = ["pytest>=8"]

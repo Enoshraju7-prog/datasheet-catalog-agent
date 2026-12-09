@@ -6,6 +6,7 @@ A missing value is reported as "not stated" (with no citation), never dropped si
 """
 from __future__ import annotations
 
+import os
 import re
 from collections import defaultdict
 from functools import lru_cache
@@ -66,8 +67,28 @@ KEY_FIELDS = ["kind", "lifecycle", "tops", "tops_basis", "tops_super", "fp32_tfl
               "eth_ports", "poe_ports", "form_factor", "module", "module_family", "price_usd"]
 
 
-@lru_cache(maxsize=1)
-def _load(path: str = str(CATALOG)) -> dict:
+ACTIVE = ROOT / "data" / "active_catalog.txt"   # written by `uv run ingest` once a new batch passes its checks
+
+
+def catalog_path() -> Path:
+    """Which catalog the tools read: $CATALOG_PATH, else the batch `uv run ingest` activated, else the committed one."""
+    if os.getenv("CATALOG_PATH"):
+        return Path(os.environ["CATALOG_PATH"])
+    if ACTIVE.exists():
+        active = Path(ACTIVE.read_text().strip())
+        if active.exists():
+            return active
+    return CATALOG
+
+
+def _load() -> dict:
+    """The catalog in memory. Re-read when the active file changes, so a running MCP server serves a new batch."""
+    path = catalog_path()
+    return _read(str(path), path.stat().st_mtime_ns)
+
+
+@lru_cache(maxsize=2)
+def _read(path: str, _mtime: int) -> dict:
     wb = load_workbook(path, read_only=True)
 
     def rows(name):
@@ -297,11 +318,20 @@ def get_source(product: str, field: str) -> dict:
     p, cands = _resolve(product)
     if not p:
         return {"error": f"no unique product for '{product}'", "candidates": cands}
-    f = _load()["facts"][p].get(field)
+    facts = _load()["facts"][p]
+    key = field.strip().lower().removeprefix("unmapped: ")
+    # a field id, or a printed attribute name that is not a catalog column yet ("unmapped: Radar Interface"),
+    # or a column's label: a value that IS printed must never come back as "not stated"
+    f = facts.get(field) or next((v for k, v in facts.items()
+                                  if key in (k.lower().removeprefix("unmapped: "), str(v["label"]).lower().removeprefix("unmapped: "))), None)
     if not f or f["value"] is None:
         return {"product": p, "field": field, "result": "not stated in this product's datasheet"}
-    return {"product": p, "field": field, **_value(f, printed=True), "file": f["file"], "page": f["page"],
-            "table_row": f["row"] or "not a table row (from the summary text above the table)"}
+    out = {"product": p, "field": f["field"], **_value(f, printed=True), "file": f["file"], "page": f["page"],
+           "table_row": f["row"] or "not a table row (from the summary text above the table)"}
+    if f["field"].startswith("unmapped: "):
+        out["note"] = ("printed in the datasheet, but not a catalog column yet (not in config/fields.csv): "
+                       "this is the printed text, not parsed or checked")
+    return out
 
 
 SEARCH_PAGE = 40

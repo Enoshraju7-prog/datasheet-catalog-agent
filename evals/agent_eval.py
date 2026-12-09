@@ -32,6 +32,7 @@ def norm(text: str) -> str:
 
 
 def has_number(text: str, number: str) -> bool:
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)  # "2,070" is the number 2070
     return re.search(rf"(?<![\d.]){re.escape(number)}(?![\d])", text) is not None
 
 

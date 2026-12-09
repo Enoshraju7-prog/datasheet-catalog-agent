@@ -164,7 +164,7 @@
   function render(ts, heading, q) {
     sel = 0;
     if (!results.length) {
-      list.innerHTML = '<li class="search-empty">Nothing matches “' + esc(q || '') + '”. Try a register like <b>MODER</b>, a part like <b>EXTI</b>, or a word like <b>clock</b>.</li>';
+      list.innerHTML = '<li class="search-empty">Nothing matches “' + esc(q || '') + '”. Try a product like <b>Orin Nano</b>, a word like <b>TOPS</b>, or <b>end of life</b>.</li>';
       return;
     }
     list.innerHTML = (heading ? '<li class="search-group" role="presentation">' + esc(heading) + '</li>' : '') + results.map(function (e, i) {

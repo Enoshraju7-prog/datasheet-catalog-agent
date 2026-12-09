@@ -51,4 +51,34 @@
 | **Mapping printed names to fields**, e.g. "TDP" → power max | An LLM *suggests* the `fields.csv` rows once, offline. An engineer approves them. | The pipeline stays rule-based: no AI between PDF and Excel |
 | **Checking accuracy** | Create golden values automatically from approved corrections, and score every rebuild | A number on every run: "N of M correct" |
 
+## 3. Built: one command from a zip of datasheets to an agent ready to answer
+
+A new customer (or a new batch of PDFs) should not need an engineer at a terminal running five steps. So the steps
+are one command, and the agent is switched to the new catalog **only if every check passes**:
+
+```bash
+uv run ingest datasheets.zip        # receive -> build -> check -> agent check -> activate -> READY.md
+uv run ingest --reset               # back to the committed catalog
+```
+
+| Stage | What it does | How it can fail safely |
+|---|---|---|
+| 1 Receive (no AI) | Opens the zip, keeps real PDFs only | Each file left out is listed with its reason: not a PDF, no `%PDF` header, duplicate (the original name wins over "X (1).pdf"), a path that points outside the folder (`../../x.pdf`), encrypted, too large, a zip inside the zip |
+| 2 Build (no AI) | The same pipeline as `build-catalog`; Excel plus CSV copies of the main sheets | An unknown layout is skipped and listed; new attribute names stay as text and are listed for `fields.csv` |
+| 3 Check (no AI) | Every value has file + page; every PDF is a product or reported; all 7 tools run on every product | Any crash, missing source or too-large reply stops activation |
+| 4 Agent check (AI, about 1 cent per question) | Asks questions **generated from the new catalog** (one value per product, one value that is not stated) and scores them in code | Below 80% the agent stays on the old catalog |
+| 5 Activate | The terminal agent and the MCP server switch to the new catalog; Claude Desktop picks it up on its next call, without a restart | The switch is one small pointer file, written in one step; `--reset` undoes it |
+| 6 Report | `READY.md`: Ready yes/no, what was left out and why, what a person should review | — |
+
+**Tested on a deliberately messy zip:** the 20 datasheets inside a folder, a duplicate copy, a text file, a fake PDF,
+macOS junk, a `../../` name, a zip inside the zip, NVIDIA's real 21-page technical brief and a new product with two
+attribute names the registry has never seen. Result: 22 PDFs kept, 5 files left out (each with its reason), the brief
+skipped as an unknown layout, 21 products, all checks passed, agent check 7/7, then live. The agent answered a
+question about the new product, including its two unregistered attributes, with a source on every line. The 20 clean
+PDFs as a zip give the same fingerprint as `build-catalog` (`6fe24ec09ec55dae`). Batches live in `data/batches/`
+(git-ignored), so customer PDFs never enter the repo.
+
+**What it does not do yet:** read a new layout (it reports it), or decide whether a new attribute name is a new
+column (a person adds one line to `fields.csv`). Those are the two automation steps in the table above.
+
 **In one line:** code is shared across companies, and setup is config for each company. AI helps *write the config*, people approve it, and the pipeline stays rule-based, so every value is still traceable.

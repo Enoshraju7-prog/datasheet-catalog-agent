@@ -1,0 +1,30 @@
+<figure class="sf" aria-label="Version 1 compared with version 2: four problems found by testing and their fixes, and the agent eval going from 62 percent to 39 of 39.">
+<div class="sf-hd"><div><div class="sf-t">v1 → v2 in one picture</div><div class="sf-s">Each change comes from a test that failed, not from a wish list.</div></div><div class="sf-pill">V2 · Dec 2026</div></div>
+<div class="sf-2">
+<div class="sf-p pk"><div class="sf-pt">v1 · what testing found</div>
+<div class="sf-b">Tool replies cut at 12,000 characters<small>8 fields, such as vibration, never reached the model</small></div>
+<div class="sf-b">"Which boxes have PoE?" → "nothing fits"<small>stored as "Yes", asked as true: no match</small></div>
+<div class="sf-b">"DDR5" matched 11 LPDDR5 products<small>a different memory standard</small></div>
+<div class="sf-b">The model invented "PoE budget ≥ 30 W"<small>and so found no fit</small></div>
+<div class="sf-b">Tested by hand, 5 questions<small>no score, nothing to compare after a change</small></div>
+</div>
+<div class="sf-p g"><div class="sf-pt">v2 · the fix</div>
+<div class="sf-b">Everything, or a clear "too large"<small>complete field list (8.5 KB) · search in pages with a total</small></div>
+<div class="sf-b">Yes = true = 1<small>test added</small></div>
+<div class="sf-b">Words match from their start<small>and the answer says what IS stated · test added</small></div>
+<div class="sf-b">Rule 6: only what the user asked<small>prompt rule, checked by the eval</small></div>
+<div class="sf-b">13 questions × 3 runs, scored by code<small><span class="sf-m">uv run eval-agent</span> · every run saved</small></div>
+</div>
+</div>
+<div class="sf-p" style="margin-top:14px"><div class="sf-pt">Agent eval, scored by code</div>
+<div class="sf-row"><span class="sf-m">first run</span><div class="sf-b pk" style="width:62%;padding:5px 8px"><b>62%</b></div><span class="sf-m">1 run</span></div>
+<div class="sf-row"><span class="sf-m">after fixes</span><div class="sf-b y" style="width:90%;padding:5px 8px"><b>90%</b></div><span class="sf-m">3 runs</span></div>
+<div class="sf-row"><span class="sf-m">now</span><div class="sf-b g" style="width:100%;padding:5px 8px"><b>39 / 39</b></div><span class="sf-m">3 runs</span></div>
+</div>
+<div class="sf-3" style="margin-top:14px">
+<div class="sf-b y"><b>New: one command</b><small><span class="sf-m">uv run ingest x.zip</span> → a ready, checked agent</small></div>
+<div class="sf-b bl"><b>Same catalog</b><small>20 PDFs → fingerprint <span class="sf-m">6fe24ec09ec55dae</span>, as in v1</small></div>
+<div class="sf-b g"><b>46 tests · 44/44 values</b><small>each fix has a test, so it cannot come back</small></div>
+</div>
+<figcaption class="sf-cap"><b>FIG</b><span>v1 gave good answers when tried by hand. v2 proves it with a score, and fixes what the score exposed.</span></figcaption>
+</figure>

@@ -16,3 +16,5 @@ site/node_modules/
 .vercel
 # Office lock files
 ~$*
+site/_out_docs/
+site/.vercel-docs/

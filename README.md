@@ -4,7 +4,8 @@
 > Every value points to the file, page and table row it was printed on. A small agent then answers customer questions
 > from that catalog only, with sources.
 
-**Website (Demo Pack + how it works):** https://datasheet-catalog-agent.vercel.app
+**Demo Pack for the sales rep:** https://datasheet-catalog-demo-pack.vercel.app  
+**Full engineering record:** https://datasheet-catalog-agent.vercel.app, including [what changed in v2](https://datasheet-catalog-agent.vercel.app/whats-new/) and [the automation, run on a real messy zip](https://datasheet-catalog-agent.vercel.app/automation/)
 **The catalog:** [`catalog/nvidia_marketplace_catalog.xlsx`](catalog/nvidia_marketplace_catalog.xlsx)
 **Author:** Enosh RD · Rapidflare Forward Deployed Engineer take-home · v1, December 2026
 
@@ -17,7 +18,7 @@
 | Values in the catalog | 591, every one with file + page (+ table row when it came from a table) |
 | Hand-checked values ([`evals/golden_values.csv`](evals/golden_values.csv)) | **44 / 44 correct** |
 | Problems the pipeline flagged itself (Review sheet) | 14: 1 conflict, 5 warnings, 4 gaps, 4 info |
-| Tests | 43 passing (`uv run pytest`), including 3 that build PDFs in other layouts |
+| Tests | 46 passing (`uv run pytest`), including 3 that build PDFs in other layouts |
 | Agent eval, scored by code ([`evals/agent_eval_report.md`](evals/agent_eval_report.md)) | **39 / 39 runs pass**: 13 questions in Rapidflare's 6 query types × 3 runs. First honest run: 62% (see part 5) |
 | Demo queries answered by the agent | 5 / 5, no number that a tool did not return ([`demo/answers.md`](demo/answers.md)) |
 | AI cost | Pipeline: $0 (no AI). Agent: about $0.05 for all 5 demo queries (GPT-5 mini) |
@@ -32,7 +33,7 @@ You need Python 3.12+ and [uv](https://docs.astral.sh/uv/). Put the 20 datasheet
 uv sync                      # install
 uv run build-catalog         # 20 PDFs -> catalog/nvidia_marketplace_catalog.xlsx (no AI, no key needed)
 uv run check-catalog         # score the catalog against the 44 hand-checked values
-uv run pytest                # 43 tests, including "no AI library is imported by the pipeline"
+uv run pytest                # 46 tests, including "no AI library is imported by the pipeline"
 ```
 
 **Optional: ask the catalog questions.** The agent needs one OpenAI or Azure OpenAI key (see `.env.example`).
@@ -42,6 +43,15 @@ cp .env.example .env         # paste one key; spending is capped (AI_SPEND_CAP_U
 uv run ask "Does the Jetson Orin Nano 8GB give 67 TOPS at 15 W?"
 uv run demo                  # end to end: build the catalog -> ask the 5 demo queries -> write demo/answers.md
 uv run eval-agent            # 13 questions x 3 runs, checked by code -> evals/agent_eval_report.md (about $0.27)
+```
+
+**New datasheets? One command** takes a zip to an agent that is ready to answer:
+receive → build → check → agent check → switch the agent → `READY.md`
+([how it works](docs/10-design-and-automation.md)).
+
+```bash
+uv run ingest datasheets.zip  # every file left out is listed with its reason; the agent switches only if all checks pass
+uv run ingest --reset         # back to the committed catalog
 ```
 
 **Or use it from Claude Desktop** (no key needed; Claude does the thinking, our tools give the facts).
@@ -162,6 +172,7 @@ never gets a value that no rule or person accepted.
 | The terminal agent silently lost data: the field menu (13 KB) was cut at 12,000 characters, so `vibration` and 7 other fields were invisible; search returned 30 of 167 hits with no note | A blind character cut in the agent loop, and a hidden cap in `search_text` | Accuracy rule: a tool returns everything or says what it held back. Slim complete menu (8.5 KB), paged search with `total` / `next_offset`, and an explicit "too large" error instead of a cut. Vibration question: 7 calls → 4, $0.021 → $0.011 | ✅ v2 |
 | The scored eval: first run 62% (1 run), then 90% (3 runs), then 100% (3 runs) | Of the misses: a real tool bug (yes/no fields are stored as the printed "Yes", so `poe = true` matched nothing and the agent said "nothing fits"); a "none" answer that didn't say 11 products use LPDDR5; one compare that called stated values "not stated" (did not recur in 6 later runs). The rest were my checks being too strict (a "(catalog Review sheet)" source is valid; "do not match" means "differ") | `=` treats Yes / true / 1 alike; `find_products` notes a word found only inside another word (DDR5 inside LPDDR5); scorer accepts those phrasings. Each fix has a test. 39 runs is a small sample: it shows the known traps are handled, not that the agent never errs | ✅ v2 |
 | The model added its own requirement ("PoE budget ≥ 30 W") and so found no fit | Nothing forbade it | Rule 6: only the requirements the user stated | ✅ v2 |
+| Asked about a product that came in a new zip, the agent said its "Radar Interface" was "not stated", though the PDF prints "2x CAN-FD" | `get_source` only looked up names in the field registry; a new attribute name is kept as text, under another key | `get_source` also finds printed names that are not catalog columns yet, and says so. Test added; the same question now answers with page and row | ✅ v2 |
 | Q4 once skipped citing the "module inside the box" link | The answer is model-dependent | Still open: return the relation inside the conflict finding | ⬜ |
 
 ## Repo layout
@@ -174,7 +185,7 @@ catalog/            nvidia_marketplace_catalog.xlsx (the output)
 evals/              golden_values.csv (44 hand-checked values) + check_catalog.py
 demo/               queries.json (the 5 demo queries) + answers.md (the agent's recorded answers)
 docs/ + site/       the website (Demo Pack and how it works), built from these Markdown files
-tests/              43 tests
+tests/              46 tests
 ```
 
 ## AI tools I used

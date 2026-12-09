@@ -1,0 +1,26 @@
+<figure class="sf" aria-label="The messy zip going through the ingest command: 28 entries in, 22 PDFs kept and 5 left out with reasons, 21 products built, all checks passed, agent check 7 of 7, then ready.">
+<div class="sf-hd"><div><div class="sf-t">One messy zip, through one command</div><div class="sf-s">Real run · <span class="sf-m">uv run ingest messy.zip</span></div></div><div class="sf-pill">V2 · automation</div></div>
+<div class="sf-2">
+<div class="sf-p"><div class="sf-pt">In: messy.zip · 28 entries</div>
+<div class="sf-b g">20 datasheets<small>in a folder called "datasheets 2026/"</small></div>
+<div class="sf-b g">1 new product: Acme Edge X1<small>with 2 attribute names never seen before</small></div>
+<div class="sf-b y">NVIDIA's 21-page technical brief<small>a real PDF, but no spec table</small></div>
+<div class="sf-b pk">5 bad files + 1 macOS junk file<small>a copy · ../../escape · broken.pdf · README.txt · a zip inside</small></div>
+<div class="sf-dn">↓</div>
+<div class="sf-p pk" style="box-shadow:none"><div class="sf-pt">Left out, each with a reason</div>
+<div class="sf-m sf-sm">(1).pdf copy → duplicate, same bytes<br>../../escape → unsafe path, not opened<br>broken.pdf → no %PDF header<br>README.txt → not a PDF<br>more.zip → zip inside a zip</div></div>
+</div>
+<div class="sf-p"><div class="sf-pt">The five steps</div>
+<div class="sf-b"><span class="sf-n">1</span> <b>Receive</b> · no AI<small>22 PDFs kept, 5 left out</small></div>
+<div class="sf-b"><span class="sf-n">2</span> <b>Build</b> · no AI<small>21 products · 601 values with file + page · brief skipped and listed · 2 new names kept as text</small></div>
+<div class="sf-b"><span class="sf-n">3</span> <b>Check</b> · no AI<small>every value sourced · 7 tools × every product: no error, nothing too large</small></div>
+<div class="sf-b y"><span class="sf-n">4</span> <b>Agent check</b> · AI<small>7 questions made from the new catalog · <b>7/7</b> · $0.036 · needs 80%</small></div>
+<div class="sf-b g"><span class="sf-n">5</span> <b>Go live</b><small>one pointer file · no restart · <span class="sf-m">--reset</span> to go back</small></div>
+<div class="sf-dn">↓</div>
+<div class="sf-term">READY.md<br><span class="hi">Ready: YES</span> · checks passed<br><span class="dim">files left out + why · skipped layouts · new names · agent check table</span></div>
+</div>
+</div>
+<div class="sf-p g" style="margin-top:14px"><div class="sf-pt">Then the agent answers about the new product</div>
+<div class="sf-sm" style="color:inherit">"Radar interface of the Acme Edge X1?" → <b>2x CAN-FD</b> <span class="sf-m">(Acme_Edge_X1_datasheet.pdf p.1 row 5)</span>, marked as printed text that is not a catalog column yet.</div></div>
+<figcaption class="sf-cap"><b>FIG</b><span>Nothing goes live on a failed check, and nothing is dropped without a line in the report saying why.</span></figcaption>
+</figure>

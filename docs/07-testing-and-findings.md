@@ -9,7 +9,7 @@
 | Check | What it proves | Result |
 |---|---|---|
 | **Golden values** ([`evals/golden_values.csv`](../evals/golden_values.csv)) | 44 values I read by hand from the PDFs, chosen to hit the traps (Super mode, sparse/dense, TTP vs air, "not stated", ranges, the 22 vs 32 conflict) | **44 / 44** (`uv run check-catalog`) |
-| **Tests** ([`tests/`](../tests)) | Parsers refuse wrong units; summary never overrides the table; unknown attributes are kept; conflicts are caught; other layouts are skipped and reported, never a crash; same PDFs → same catalog; no AI import in the pipeline; tools return sources | **43 passing** (`uv run pytest`) |
+| **Tests** ([`tests/`](../tests)) | Parsers refuse wrong units; summary never overrides the table; unknown attributes are kept; conflicts are caught; other layouts are skipped and reported, never a crash; same PDFs → same catalog; no AI import in the pipeline; tools return sources | **46 passing** (`uv run pytest`) |
 | **Agent runs** ([`demo/answers.md`](../demo/answers.md)) | The 5 demo queries, end to end, with the grounding check | **5 / 5** correct, no ungrounded numbers |
 
 **"Not stated" is a golden value too.** For example, the original Jetson Nano prints no TOPS. The catalog must stay

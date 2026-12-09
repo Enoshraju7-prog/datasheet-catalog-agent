@@ -1,0 +1,86 @@
+attribute,field,label,group,type,unit,printed_unit,in_catalog,why
+,product,Product,Identity,text,,,yes,Which product (the datasheet title)
+,kind,Kind,Identity,text,,,yes,Module / developer kit / board kit / partner system
+Manufacturer,manufacturer,Manufacturer,Identity,text,,,yes,Who makes it
+Device Type,device_type,Device type (as printed),Identity,text,,,no,Kept in Facts; the Kind column already says this
+Product Line,product_line,Product line,Identity,text,,,yes,Which series a partner system belongs to
+Compute Module Families,module_family,Module family,Identity,text,,,yes,Which Jetson/IGX family it uses (find all boxes on Orin NX)
+Compute Modules,module,Built on module,Identity,text,,,yes,Exact module inside a partner system
+Compute Platforms,platform,Platform,Identity,text,,,no,Always NVIDIA Jetson or NVIDIA IGX; kept in Facts only
+Lifecycle Status,lifecycle,Lifecycle,Identity,text,,,yes,Do not recommend EOL products for new designs
+,lifecycle_until,Lifecycle until (year),Identity,int,,,yes,Long-term availability promise (summary only)
+,part_number,Part number,Identity,text,,,yes,Exact orderable part (summary only)
+,price_usd,List price (USD),Identity,number,USD,,yes,Only one datasheet states a price
+Max AI Performance (TOPS),tops,AI performance (TOPS),Performance,number,TOPS,TOPS,yes,Which product fits my AI load? Read with the basis column
+AI Performance Basis,tops_basis,TOPS basis (as stated),Performance,text,,,yes,Sparse vs dense: 275 sparse is about 138 dense
+"Max AI Performance, Super mode (TOPS)",tops_super,AI performance Super mode (TOPS),Performance,number,TOPS,TOPS,yes,Needs JetPack 6.2 Super mode and more power
+Max FP4 AI Performance (TFLOPS),fp4_tflops,FP4 AI performance (TFLOPS),Performance,number,TFLOPS,TFLOPS,yes,Blackwell (Thor) headline number; not comparable with INT8 TOPS
+Max FP32 TFLOPS,fp32_tflops,FP32 (TFLOPS),Performance,number,TFLOPS,TFLOPS,yes,General GPU compute; the one number most products share
+"Max FP32 TFLOPS, Super mode",fp32_tflops_super,FP32 Super mode (TFLOPS),Performance,number,TFLOPS,TFLOPS,yes,FP32 with Super mode
+,fp16_tflops,FP16 (TFLOPS),Performance,number,TFLOPS,,yes,Only older modules (Nano/TX2) state FP16 (summary only)
+GPU Architecture,gpu_arch,GPU architecture,Compute,text,,,yes,Generation: Maxwell < Pascal < Volta < Ampere < Blackwell
+GPU CUDA Cores,cuda_cores,CUDA cores,Compute,int,,,yes,Compare GPU size
+Tensor Cores,tensor_cores,Tensor cores,Compute,int,,,yes,AI acceleration hardware
+NVDLA Engines,nvdla,NVDLA engines,Compute,int,,,yes,Deep-learning accelerators besides the GPU
+CPU Cores,cpu_cores,CPU cores,Compute,int,,,yes,Compare CPU size
+Memory,memory_gb,Memory (GB),Memory,number,GB,GB,yes,Model size that fits
+Memory Type,memory_type,Memory type,Memory,text,,,yes,LPDDR4/4x/5/5X
+Memory Bandwidth (GB/s),mem_bw,Memory bandwidth (GB/s),Memory,number,GB/s,,yes,Often the real limit for AI speed
+"Memory Bandwidth, Super mode (GB/s)",mem_bw_super,Memory bandwidth Super mode (GB/s),Memory,number,GB/s,,yes,Bandwidth with Super mode
+Power Envelope,power,Power envelope (W),Power,range,W,W,yes,Module power modes (not the box's input power)
+"Power Envelope, Super mode",power_super,Power envelope Super mode (W),Power,range,W,W,yes,Power needed for the Super-mode numbers
+Max Power Consumption,max_power_w,Max power consumption (W),Power,number,W,W,yes,Power budget of a complete box
+Power Input,input_v,Power input (V),Power,range,V,V,yes,Does it run on my 12 V / 24 V / 48 V supply?
+PoE Standard,poe_standard,PoE standard,Power,text,,,yes,802.3af (15.4 W/port) vs 802.3at (30 W/port)
+PoE Total Power Budget (W),poe_budget_w,PoE total budget (W),Power,number,W,W,yes,Can it power my PoE cameras?
+Min Operating Temp (device),temp_min_c,Device operating temp min (°C),Thermal,number,°C,°C,yes,Air temperature around the box (cold outdoor sites)
+Max Operating Temp (device),temp_max_c,Device operating temp max (°C),Thermal,number,°C,°C,yes,Air temperature around the box (hot cabinets)
+Operating Temp Condition,temp_condition,Temp condition,Thermal,text,,,yes,The temp range only holds under this condition
+Module Max Junction Temperature,tj_max_c,Module max junction temp TJ (°C),Thermal,number,°C,°C,yes,Chip temperature limit; not the air temperature
+Module Max TTP Temperature,ttp_max_c,Module max TTP temp (°C),Thermal,number,°C,°C,yes,Thermal-transfer-plate limit for the cooling design; not the air temperature
+Cooling,cooling,Cooling,Thermal,text,,,yes,Fanless matters for dust and vibration
+Humidity Rating,humidity,Humidity rating,Thermal,text,,,yes,Condensing environments
+Ethernet Ports,eth_ports,Ethernet ports,I/O,int,,,yes,Number of cameras / networks
+Max Ethernet Speed,eth_speed_gbps,Max Ethernet speed (Gb/s),I/O,number,Gb/s,GbE,yes,1 GbE vs 25 GbE
+SFP/QSFP Ports,sfp_ports,SFP/QSFP ports,I/O,int,,,yes,Fibre / high-speed networking
+PoE,poe,PoE,I/O,bool,,,yes,Kept because one product states PoE without a port count
+PoE Port Count,poe_ports,PoE ports,I/O,int,,,yes,How many PoE cameras without a switch
+USB Ports,usb_ports,USB ports,I/O,int,,,yes,Peripherals
+CAN Bus,can,CAN bus,I/O,bool,,,no,Every product with CAN also states the CAN port count
+CAN Port Count,can_ports,CAN ports,I/O,int,,,yes,Vehicles and robots
+Serial COM,serial,Serial COM,I/O,bool,,,no,Every product with serial also states the port count
+Serial Port Count,serial_ports,Serial ports,I/O,int,,,yes,RS-232/422/485 to PLCs and sensors
+Digital IO,dio,Digital I/O,I/O,bool,,,no,Every product with DIO also states the channel count
+Digital I/O Channels (Total),dio_channels,Digital I/O channels,I/O,int,,,yes,Industrial signals
+Digital Input Channels,di_channels,Digital inputs,I/O,int,,,yes,Industrial signals
+Digital Output Channels,do_channels,Digital outputs,I/O,int,,,yes,Industrial signals
+MIPI Camera Inputs,mipi_cameras,MIPI camera inputs,I/O,int,,,yes,Direct camera connections
+GMSL Camera Inputs,gmsl_cameras,GMSL camera inputs,I/O,int,,,yes,Long-cable automotive cameras
+HDMI,hdmi,HDMI,I/O,bool,,,yes,Display output
+DisplayPort,displayport,DisplayPort,I/O,bool,,,yes,Display output
+M.2 Slot,m2,M.2 slot,I/O,bool,,,yes,Kept because one product states M.2 without a slot count
+M.2 Slot Count,m2_slots,M.2 slots,I/O,int,,,yes,Expansion (SSD / Wi-Fi / 5G)
+M.2 Slots (Key / Size),m2_keys,M.2 keys / sizes,I/O,text,,,yes,Which M.2 cards fit
+mPCIe,mpcie,mPCIe,I/O,bool,,,no,Every product with mPCIe also states the slot count
+Mini-PCIe Slot Count,mpcie_slots,Mini-PCIe slots,I/O,int,,,yes,Expansion
+PCIe Max Generation,pcie_gen,PCIe max generation,I/O,int,,,yes,Expansion speed
+SD/TF Card,sd_card,SD/TF card,I/O,bool,,,yes,Removable storage
+SIM Slot,sim,SIM slot,Connectivity,bool,,,yes,Cellular deployments
+WiFi/Bluetooth,wifi_bt,Wi-Fi/Bluetooth,Connectivity,bool,,,yes,Wireless
+Cellular,cellular,Cellular,Connectivity,text,,,yes,4G/LTE or 5G
+Onboard Storage,storage_gb,Onboard storage (GB),Storage,number,GB,GB,yes,Storage included
+"2.5"" Drive Bays",drive_bays,2.5-inch drive bays,Storage,int,,,yes,Extra disks
+Form Factor,form_factor,Form factor / connector,Mechanical,text,,,yes,Module connector: which carriers fit
+Dimensions,dimensions,Dimensions (mm),Mechanical,text,mm,mm,yes,Does it fit my enclosure? (axis order as printed)
+Weight,weight_g,Weight (g),Mechanical,number,g,g,yes,Drones and robots
+IP Rating,ip_rating,IP rating,Mechanical,text,,,yes,Dust and water protection
+Mounting Type,mounting,Mounting,Mechanical,text,,,yes,DIN rail / wall / VESA
+Shock Rating,shock,Shock rating,Mechanical,text,,,yes,Vehicles and machines
+Vibration Rating,vibration,Vibration rating,Mechanical,text,,,yes,Vehicles and machines
+Certifications,certifications,Certifications,Compliance,text,,,yes,CE / FCC / EN50155 (railway) etc.
+Application Domains,applications,Application domains,Compliance,text,,,yes,Target market as stated
+SDK Support,sdk,SDK (JetPack),Software,text,,,yes,Software version shipped
+Marketplace Listings,marketplace,Marketplace listings,Ecosystem,text,,,no,Marketing; kept in Facts only
+Partner Programs,partner_program,Partner programs,Ecosystem,text,,,no,Marketing; kept in Facts only
+,summary,Datasheet summary,Source,text,,,no,Full summary paragraph; kept in Facts for search and proof
+,source_file,Source file,Source,text,,,yes,Which PDF the row came from

@@ -1,0 +1,45 @@
+product,field,expected,checked_by,where_to_look,note
+AI_Blox_Blox_MX1010_1,memory_gb,not stated,enosh,table row 'Memory',"Gap trap: no memory row; catalog must stay empty, not guess"
+AI_Blox_Blox_MX1010_1,ip_rating,IP67,enosh,table row 'IP Rating',Rugged box: IP rating read from the table
+Aetina_AIB_MN33_S1,cooling,not stated,enosh,table row 'Cooling',Gap trap: cooling not printed; Review flags it
+Aetina_AIB_MN33_S1,poe_budget_w,30,enosh,table row 'PoE Total Power Budget (W)',"PoE budget in W, used by the camera-fit query"
+Aetina_AIB_MN33_S1,tops_super,117,enosh,"table row 'Max AI Performance, Super mode (TOPS)'",Super-mode TOPS kept apart from base TOPS
+Aetina_AIB_MN33_S1,temp_min_c,-25,enosh,table row 'Min Operating Temp (device)',Negative number parsed from a temperature cell
+NVIDIA_IGX_Orin_700,tops,1705,enosh,table row 'Max AI Performance (TOPS)',"Thousands separator: 1,705 parsed as 1705"
+NVIDIA_IGX_Orin_700,max_power_w,125,enosh,summary sentence (power without dGPU),Summary-only value with condition 'without dGPU'
+NVIDIA_IGX_Orin_700,lifecycle_until,2033,enosh,summary sentence,Summary-only: lifecycle year read by a rule
+NVIDIA_IGX_T5000,part_number,900-23834-0080-000,enosh,summary sentence (this product's own P/N),"Own P/N, not the P/N of the module it is built from"
+NVIDIA_Jetson_AGX_Orin_32GB,tops_basis,INT8,enosh,table row 'AI Performance Basis',TOPS basis (INT8) stored apart from the number
+NVIDIA_Jetson_AGX_Orin_32GB,tops_super,241,enosh,"table row 'Max AI Performance, Super mode (TOPS)'",Super-mode TOPS kept apart from base TOPS
+NVIDIA_Jetson_AGX_Orin_64GB,tops,275,enosh,table row 'Max AI Performance (TOPS)',Base TOPS from the table
+NVIDIA_Jetson_AGX_Orin_64GB,tops_basis,INT8,enosh,"table, else summary sentence (sparse/dense)",Basis from table or summary (sparse/dense)
+NVIDIA_Jetson_AGX_Orin_Industrial,ttp_max_c,85,enosh,table row 'Module Max TTP Temperature',TTP (module plate) temp kept apart from device air temp
+NVIDIA_Jetson_AGX_Thor_T5000,fp4_tflops,2070,enosh,table row 'Max FP4 AI Performance (TFLOPS)',FP4 TFLOPS kept apart from INT8 TOPS
+NVIDIA_Jetson_AGX_Thor_T5000,tj_max_c,115,enosh,table row 'Module Max Junction Temperature',Junction (chip) temp kept apart from device air temp
+NVIDIA_Jetson_AGX_Xavier_32GB,tops,32,enosh,table row 'Max AI Performance (TOPS)',Module value; NRU-120S built on it prints 22 (conflict check)
+NVIDIA_Jetson_Nano,tops,not stated,enosh,table row 'Max AI Performance (TOPS)',Gap trap: Nano prints no TOPS; must stay empty
+NVIDIA_Jetson_Nano,fp16_tflops,0.472,enosh,summary sentence (FP16; write it in TFLOPS),Summary GFLOPS converted to TFLOPS (472 -> 0.472)
+NVIDIA_Jetson_Orin_NX_16GB,tj_max_c,105,enosh,table row 'Module Max Junction Temperature',Junction temp from the table
+NVIDIA_Jetson_Orin_Nano_8GB,tops,40,enosh,table row 'Max AI Performance (TOPS)',Base 40 TOPS at up to 15 W (demo query 3)
+NVIDIA_Jetson_Orin_Nano_8GB,tops_super,67,enosh,"table row 'Max AI Performance, Super mode (TOPS)'",67 TOPS only in Super mode (demo query 3)
+NVIDIA_Jetson_Orin_Nano_8GB,power_max,15,enosh,table row 'Power Envelope' (the high number),Range split: high end of the base power envelope
+NVIDIA_Jetson_Orin_Nano_8GB,power_super_max,25,enosh,"table row 'Power Envelope, Super mode' (the high number)",Range split: high end of the Super power envelope
+NVIDIA_Jetson_Orin_Nano_8GB,mem_bw,68,enosh,table row 'Memory Bandwidth (GB/s)',Base memory bandwidth
+NVIDIA_Jetson_Orin_Nano_8GB,mem_bw_super,102,enosh,"table row 'Memory Bandwidth, Super mode (GB/s)'",Super-mode memory bandwidth kept separate
+NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit,price_usd,249,enosh,summary sentence,Summary-only: price $249 read by a rule
+NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit,temp_max_c,35,enosh,table row 'Max Operating Temp (device)',"Dev kit device temp (low, 35 C)"
+NVIDIA_Jetson_TX2,lifecycle,EOL,enosh,table row 'Lifecycle Status',EOL product must be flagged
+Neousys_NRU_120S,tops,22,enosh,table row 'Max AI Performance (TOPS)',"Conflict trap: prints 22, its module prints 32; Review flags it"
+Neousys_NRU_120S,tops_basis,INT8,enosh,table row 'AI Performance Basis',TOPS basis from the table
+Neousys_NRU_120S,lifecycle,EOL,enosh,table row 'Lifecycle Status',EOL partner system must be flagged
+Neousys_NRU_120S,input_v_min,8,enosh,table row 'Power Input' (the low number),Range split: low end of power input
+Neousys_NRU_120S,input_v_max,35,enosh,table row 'Power Input' (the high number),Range split: high end of power input
+Neousys_NRU_120S,temp_min_c,-25,enosh,table row 'Min Operating Temp (device)',Negative device temperature
+Seeed_Studio_reComputer_Industrial_J2012,temp_max_c,60,enosh,table row 'Max Operating Temp (device)',Device air temp from the table
+Seeed_Studio_reComputer_Industrial_J2012,ip_rating,IP40,enosh,table row 'IP Rating',IP rating as text
+Seeed_Studio_reComputer_Industrial_J2012,shock,50G,enosh,table row 'Shock Rating',Shock rating kept as printed text
+Vecow_EAC_2100,input_v_max,50,enosh,table row 'Power Input' (the high number),Range split: high end of power input
+Vecow_EAC_2100,gmsl_cameras,4,enosh,table row 'GMSL Camera Inputs',Integer count from the table
+Vecow_EAC_2100,certifications,"CE, FCC, EN50155, EN50121-3-2",enosh,table row 'Certifications',List kept as printed text
+Vecow_EAC_2100,memory_gb,8,enosh,table row 'Memory',Number with unit GB
+Vecow_EAC_2100,vibration,"MIL-STD-810G, Method 514.7, Procedure I, Category 4",enosh,table row 'Vibration Rating',Text wraps over 2 lines in the PDF; joined with one space

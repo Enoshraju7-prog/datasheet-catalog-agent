@@ -1,0 +1,54 @@
+# Limits, and the plan for v2
+
+> Where v1 falls short, what would break on real datasheets, where an LLM would help, and what I'd build next,
+> both for this customer and for many customers.
+
+## Where extraction fell short
+
+→ **Summary rules are brittle.** Price, part number, "without dGPU" power, lifecycle year and sparse/dense come from a few regular expressions. A reworded sentence becomes a gap (honest, but a gap).
+→ **The dGPU warning is only a keyword.** It's right here, but it doesn't understand the sentence.
+→ **Some names don't resolve** ("Jetson T5000", "Jetson Orin NX 8GB"): listed on Review with the closest match.
+→ **Family-only boxes** (Vecow EAC-2100 → "Xavier NX") are compared with the only module of that family, which may be a different variant.
+→ **TOPS basis is printed for 3 of 15 products**, so most TOPS numbers can't be compared exactly.
+
+## What would break with a different layout
+
+| Real-world layout | What happens in v1 | What it needs |
+|---|---|---|
+| 50–100 page datasheets, many tables | The reader expects one ruled spec table per page | Find spec tables by their headings; skip the rest |
+| One column per SKU | Read as one product | Split columns into variants (rows) |
+| Footnotes ("¹ measured at 25 °C") | The marker stays in the text | Attach footnotes as conditions |
+| A table split over two pages | Read as two tables | Join by matching header |
+| Scanned PDFs | No text to read | OCR (itself a model, so outside the "no AI" pipeline) |
+| New names and units ("TDP", "15W-25W") | Kept as text and listed on Review, not lost | A person maps them in `fields.csv` |
+
+**Later, on purpose:** download a few real NVIDIA datasheets and run v1 on them, to show exactly which of these break.
+
+## Where an LLM would help (behind the same checks)
+
+1. **Suggest registry rows** for unknown attributes ("TDP" → `power_max`); a person approves the line in `fields.csv`.
+2. **Read free text:** summary sentences, footnotes and conditions, where regex rules are weakest.
+3. **Draft golden values** from a page image, for a person to confirm.
+
+The rule stays: the LLM proposes, the parsers and checks verify, a person approves. No value enters the catalog that
+no rule or person accepted.
+
+## v2: the agent
+
+| Change | Fixes |
+|---|---|
+| `find_products` flags edge values (24 V on 12–24 V) | Edge fits called "fits" |
+| `find_products` returns related values (Ethernet ports, PoE budget) for possible fits | Reasoning that depends on luck |
+| Every value comes with a ready citation string | Missing citations in other clients |
+| Our own estimates are labelled "our estimate, not in the datasheet" | "≈138 dense" passed off as data |
+| `compare_products` defaults to key fields; `review_findings(product=…)` | 22 KB replies |
+| Power and heat stated together in comparisons | "Higher power" read as only a plus |
+| A small eval set of real questions, scored automatically each run | Catching regressions without a person |
+
+## v2: the pipeline, and many customers
+
+→ **Per-customer config, shared code.** Each customer gets a `fields.csv`, `corrections.csv` and golden values. The six steps stay the same.
+→ **A review queue instead of a spreadsheet.** New attributes, conflicts and gaps become tasks for the customer's engineers; their answers become corrections.
+→ **Store facts in a database** (SQLite or DuckDB) once a catalog has thousands of products. The Excel becomes an export.
+→ **Rebuild on change.** A new or changed PDF (new SHA-256) triggers a rebuild, a re-score, and a diff of what changed.
+→ **Join business data** (price, stock, lead time) by part number from the customer's store or ERP.

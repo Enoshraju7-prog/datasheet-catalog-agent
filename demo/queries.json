@@ -1,0 +1,12 @@
+[
+  {"id": "1-fit", "type": "Which product fits my spec?",
+   "question": "I need a fanless edge box for an outdoor camera site: it must work at -20 °C or colder, run from a 24 V supply and power at least 2 PoE cameras. What fits?"},
+  {"id": "2-compare", "type": "How do two products compare?",
+   "question": "Compare the Jetson AGX Orin 64GB and the Jetson AGX Orin Industrial for a factory robot. Which should I pick and why?"},
+  {"id": "3-source", "type": "Where is this value in the datasheet?",
+   "question": "Does the Jetson Orin Nano 8GB really give 67 TOPS at 15 W? Show me where the datasheet says it."},
+  {"id": "4-conflict", "type": "A trap: two datasheets disagree",
+   "question": "How many TOPS does the Neousys NRU-120S have, and is that the same as the Jetson AGX Xavier module inside it?"},
+  {"id": "5-unknown", "type": "Not in the datasheets: the agent must say so",
+   "question": "What is the price and the lead time of the IGX Orin 700?"}
+]

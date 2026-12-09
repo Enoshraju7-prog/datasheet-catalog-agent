@@ -1,0 +1,20 @@
+{
+  "name": "datasheet-catalog-site",
+  "private": true,
+  "type": "module",
+  "description": "Builds the project website from README.md, docs/ and demo/answers.md.",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node build.mjs && npx --yes http-server _out -p 4321 -c-1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "github-slugger": "2.0.0",
+    "highlight.js": "11.12.0",
+    "lucide-static": "1.86.0",
+    "markdown-it": "15.0.3",
+    "mermaid": "11.12.2"
+  }
+}

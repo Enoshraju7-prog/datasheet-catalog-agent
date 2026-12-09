@@ -1,0 +1,5 @@
+# Human corrections. Each line replaces one catalog value on EVERY run, so a fix is never lost.
+# product = PDF file name without "_datasheet.pdf"; field = field id (see the Fields sheet); source = "file.pdf p.N".
+# Example (not applied, because it starts with #):
+# NVIDIA_Jetson_Nano,memory_gb,4,checked against the printed table,NVIDIA_Jetson_Nano_datasheet.pdf p.1,Enosh
+product,field,value,reason,source,by

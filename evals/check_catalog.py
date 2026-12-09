@@ -46,8 +46,29 @@ def score(catalog: Catalog, path: Path) -> tuple[int, int, list[str]]:
     return len(rows) - len(misses), len(rows), misses
 
 
+class _Saved:
+    """The committed Excel, read back, for a fresh clone that has no PDFs (they are not in the repo)."""
+    def __init__(self) -> None:
+        from types import SimpleNamespace
+        from agent import tools
+        self.facts = tools._load()["facts"]
+        self._fact = SimpleNamespace
+
+    def value(self, product: str, field: str):
+        from agent import tools
+        name = product if product in self.facts else (tools._resolve(product)[0] or product)
+        f = self.facts.get(name, {}).get(field)
+        return self._fact(value=f["value"]) if f else None
+
+
 def main() -> None:
-    right, total, misses = score(build(ROOT / "data" / "datasheets"), ROOT / "evals" / "golden_values.csv")
+    pdfs = ROOT / "data" / "datasheets"
+    if any(pdfs.glob("*.pdf")):
+        catalog, what = build(pdfs), "built now from the PDFs"
+    else:
+        catalog, what = _Saved(), "the committed Excel; put the 20 PDFs in data/datasheets/ to rebuild and check the build"
+    right, total, misses = score(catalog, ROOT / "evals" / "golden_values.csv")
+    print(f"Catalog: {what}")
     print(f"{right}/{total} hand-checked values correct" + (f" ({100 * right / total:.0f}%)" if total else
           " (fill evals/golden_values.csv first; see evals/README.md)"))
     for m in misses:

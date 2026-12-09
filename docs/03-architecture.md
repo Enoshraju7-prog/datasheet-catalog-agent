@@ -26,7 +26,7 @@ flowchart TD
 ```
 
 **Why split it like this?** The brief forbids AI in the pipeline, and it's also the safer design: the catalog can be
-checked once (44/44 hand-checked values, 46 tests) and then trusted. The agent can't change it.
+checked once (44/44 hand-checked values, 47 tests) and then trusted. The agent can't change it.
 
 ## What happens when someone asks a question
 

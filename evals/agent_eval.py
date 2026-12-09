@@ -40,6 +40,8 @@ def score(case: dict, answer: str, ungrounded: list[str]) -> tuple[str | None, l
     """Returns (main failure type or None, every problem found)."""
     a = norm(answer)
     problems = []
+    if a.startswith("i could not finish:") and ("ratelimit" in a or "timeout" in a or "connection" in a):
+        return "no usable answer", ["the AI service refused or timed out (rate limit); no answer to score"]
     if len(a.strip()) < 20 or a.startswith("i could not finish"):
         return "no usable answer", ["empty or unfinished answer"]
     missed = [p for p in case.get("products", []) if norm(p) not in a]
@@ -86,7 +88,7 @@ def main() -> None:
     if args.only:
         cases = [c for c in cases if c["id"] in args.only.split(",")]
     jobs = [(c, r) for r in range(1, args.runs + 1) for c in cases]
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:  # 3 at a time stays under the Azure token-rate limit
         results = list(pool.map(lambda j: run_one(*j), jobs))
 
     per_run = [sum(x["passed"] for x in results if x["run"] == r) / len(cases) for r in range(1, args.runs + 1)]

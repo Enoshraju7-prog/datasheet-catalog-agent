@@ -28,7 +28,7 @@ config/
 catalog/                 the output Excel
 evals/                   golden_values.csv + check_catalog.py
 demo/                    queries.json + answers.md
-tests/                   46 tests
+tests/                   47 tests
 docs/, site/             this website, built from the Markdown on every push
 ```
 
@@ -37,7 +37,7 @@ docs/, site/             this website, built from the Markdown on every push
 ```bash
 uv run build-catalog        # PDFs -> Excel
 uv run check-catalog        # score against the 44 golden values
-uv run pytest               # 46 tests
+uv run pytest               # 47 tests
 uv run ask "question"       # one question (needs a key in .env)
 uv run demo                 # everything, end to end
 uv run catalog-mcp          # the tool server for Claude Desktop

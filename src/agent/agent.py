@@ -11,7 +11,7 @@ import sys
 from dataclasses import dataclass, field
 
 from agent import tools
-from agent.llm import chat
+from agent.llm import NoKey, chat
 from agent.prompt import INSTRUCTIONS
 
 MAX_STEPS = 8          # a bounded loop: the agent cannot call tools forever
@@ -106,7 +106,10 @@ def ungrounded_numbers(answer: str, evidence: str) -> list[str]:
 
 def main() -> None:
     question = " ".join(sys.argv[1:]) or input("Question: ")
-    run = ask(question)
+    try:
+        run = ask(question)
+    except NoKey as e:
+        sys.exit(f"{e}\n(No key? Use the catalog from Claude Desktop instead: see the README, part 1.)")
     print(run.answer)
     print("\n— tools used:", ", ".join(f"{s['tool']}({json.dumps(s['args'], ensure_ascii=False)})"
                                        for s in run.steps) or "none")

@@ -40,6 +40,8 @@ Each run and its tool calls are saved in `runs/`, so any answer can be traced.
 | A search for DDR5 returned 11 LPDDR5 products | LPDDR5 contains the letters "DDR5" but is a different standard | A word must match from its start; the answer also says what IS stated. Test added |
 | The model added "PoE budget ≥ 30 W" by itself, and found no fit | Nothing forbade it | Prompt rule 6: only the requirements the user stated |
 | A printed value of a new product came back as "not stated" | `get_source` only knew names in the registry. Found while writing [the automation example](12-automation-example.md) | `get_source` also finds printed names that are not catalog columns yet, and says so. Test added |
+| A re-run scored 79%: 8 runs had no answer | Azure refused the requests (rate limit) or timed out; all 31 answered runs passed | Up to 6 retries with the wait Azure asks for; 3 questions at a time. Re-run: 39 / 39 |
+| Demo query 4 sometimes did not say the module is *inside* the box | The "built on" link was in a different tool reply | The conflict finding now carries the link with its own source. Test added |
 
 ## 4. Smaller changes
 
@@ -58,6 +60,6 @@ New in v2. The next page shows it step by step on a real, messy zip: [Automation
 | Check | Result |
 |---|---|
 | Hand-checked values against the PDFs | 44 / 44 |
-| Tests | 46 passing |
+| Tests | 47 passing |
 | Agent eval runs | 39 / 39 |
 | Agent check inside the automation (messy zip) | 7 / 7 |

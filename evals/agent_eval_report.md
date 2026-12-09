@@ -1,6 +1,6 @@
 # Agent eval: scored by code, not by an AI judge
 
-Run 2026-12-09 20:45 · 13 questions × 3 runs · model from `.env` (GPT-5 mini) · AI cost $0.261. Questions and expected answers: [`agent_questions.json`](agent_questions.json); expected values come from the catalog. Re-run with `uv run eval-agent`.
+Run 2026-12-09 21:59 · 13 questions × 3 runs · model from `.env` (GPT-5 mini) · AI cost $0.307. Questions and expected answers: [`agent_questions.json`](agent_questions.json); expected values come from the catalog. Re-run with `uv run eval-agent`.
 
 **Pass rate: 100%** (mean of 3 runs, ± 0.0 points). A run passes only if every check passes: the right products, the right values, the needed caveat, a (file p.N) source, and no number that no tool returned.
 

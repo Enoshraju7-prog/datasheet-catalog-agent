@@ -257,9 +257,16 @@ def _extras(vals: dict, filters: list[dict], stated: list[dict]) -> dict:
 
 
 def _review(r: dict) -> dict:
-    """A Review-sheet row as the agent should pass it on: what, what to do, and that it is OUR catalog's finding."""
-    return {"severity": r["Severity"], "product": r["Product"], "field": r["Field"] or "", "finding": r["Finding"],
-            "what_to_do": r["What to do"], "where_to_look": r["Where to look"] or "", "cite": REVIEW_CITE}
+    """A Review-sheet row as the agent should pass it on: what, what to do, and that it is OUR catalog's finding.
+    A finding that compares a box with the module it is built on also carries that link with its own source,
+    so the answer can say WHY the two datasheets are compared."""
+    out = {"severity": r["Severity"], "product": r["Product"], "field": r["Field"] or "", "finding": r["Finding"],
+           "what_to_do": r["What to do"], "where_to_look": r["Where to look"] or "", "cite": REVIEW_CITE}
+    for rel in _load()["relations"]:
+        target = rel["Target in this catalog"] or ""
+        if rel["Product"] == r["Product"] and rel["Relation"] == "built_on" and target and target in (r["Finding"] or ""):
+            out["link"] = f"{r['Product']} is built on the {target} ({rel['File']} p.{rel['Page']})"
+    return out
 
 
 def get_product(name: str) -> dict:

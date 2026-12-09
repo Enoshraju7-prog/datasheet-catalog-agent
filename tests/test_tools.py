@@ -142,3 +142,8 @@ def test_yes_no_fields_match_true_and_yes():
 def test_ddr5_none_says_what_is_stated_instead():
     r = tools.find_products([{"field": "memory_type", "op": "contains", "value": "DDR5"}])
     assert r["matches"] == [] and "LPDDR5" in r["note"]
+
+
+def test_a_box_vs_module_conflict_carries_the_built_on_link_with_its_source():
+    conflict = [r for r in tools.review_findings(product="NRU-120S") if r["severity"] == "conflict"][0]
+    assert conflict["link"] == "NRU-120S is built on the Jetson AGX Xavier 32GB (Neousys_NRU_120S_datasheet.pdf p.2)"

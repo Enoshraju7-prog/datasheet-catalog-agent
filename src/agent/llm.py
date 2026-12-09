@@ -31,9 +31,9 @@ def client() -> tuple[OpenAI, str]:
     if os.getenv("AZURE_OPENAI_ENDPOINT"):
         return AzureOpenAI(azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"], api_key=os.environ["AZURE_OPENAI_API_KEY"],
                            api_version=os.getenv("AZURE_OPENAI_API_VERSION", "2025-04-01-preview"),
-                           timeout=90, max_retries=2), os.environ["AZURE_OPENAI_DEPLOYMENT"]
+                           timeout=90, max_retries=6), os.environ["AZURE_OPENAI_DEPLOYMENT"]
     if os.getenv("OPENAI_API_KEY"):
-        return OpenAI(timeout=90, max_retries=2), os.getenv("OPENAI_MODEL", "gpt-5-mini")
+        return OpenAI(timeout=90, max_retries=6), os.getenv("OPENAI_MODEL", "gpt-5-mini")
     raise NoKey("No AI key: copy .env.example to .env and set AZURE_OPENAI_* or OPENAI_API_KEY")
 
 

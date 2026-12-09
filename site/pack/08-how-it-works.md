@@ -20,4 +20,6 @@ The same tools work in Claude Desktop and in a terminal agent.
 
 ## More detail
 
-The README and the engineering pages are [on GitHub](https://github.com/Enoshraju7-prog/datasheet-catalog-agent).
+- **Code and README:** [github.com/Enoshraju7-prog/datasheet-catalog-agent](https://github.com/Enoshraju7-prog/datasheet-catalog-agent)
+- **Architecture, pipeline, code tour and test findings:** the [engineering site](https://datasheet-catalog-agent.vercel.app/architecture/)
+- **What changed in v2, and the automation run step by step:** [What changed in v2](https://datasheet-catalog-agent.vercel.app/whats-new/) · [Automation, a real example](https://datasheet-catalog-agent.vercel.app/automation/)

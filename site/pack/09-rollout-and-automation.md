@@ -21,3 +21,5 @@ uv run ingest datasheets.zip
 5. **Go live.** Only if everything passes. A report says what a person should review.
 
 A datasheet in a layout it does not know is skipped and reported. New attribute names are listed, so a person can add them to the registry once.
+
+See it run step by step on a real, messy zip: [Automation, a real example](https://datasheet-catalog-agent.vercel.app/automation/).

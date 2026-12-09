@@ -59,6 +59,7 @@ uv run eval-agent            # 13 questions x 3 runs, checked by code -> evals/a
 ```bash
 uv run pytest                # 47 tests (5 of them need the PDFs and are skipped without them)
 uv run check-catalog         # 44 hand-checked values; uses the PDFs in data/datasheets/ if present, else the saved Excel
+unzip -j fde-datasheets.zip -d data/datasheets   # the 20 PDFs from the brief (not in this repo)
 uv run build-catalog         # 20 PDFs in data/datasheets/ -> catalog/nvidia_marketplace_catalog.xlsx
 uv run demo                  # build -> ask the 5 demo queries -> demo/answers.md (needs the PDFs and a key)
 ```
@@ -69,7 +70,8 @@ receive → build → check → agent check → switch the agent → `READY.md`
 ([step by step, on a real messy zip](https://datasheet-catalog-agent.vercel.app/automation/)).
 
 ```bash
-uv run ingest datasheets.zip  # every file left out is listed with its reason; the agent switches only if all checks pass
+uv run ingest fde-datasheets.zip  # the brief's zip as it is: 20 PDFs -> 20 products, fingerprint 6fe24ec09ec55dae
+uv run ingest datasheets.zip  # any zip: every file left out is listed with its reason; the agent switches only if all checks pass
 uv run ingest --reset         # back to the committed catalog
 ```
 
@@ -161,6 +163,19 @@ never gets a value that no rule or person accepted.
   sales rep as questions.
 - The 12 products without a stated TOPS basis are one grouped finding, not 12 rows, so the real problems stay visible.
 
+**What I would change about the structure**
+
+- **Split the Catalog sheet by kind.** 68% of its cells are empty: modules leave 75% of the columns empty, partner
+  systems 45%. 46 columns are stated only by systems (input voltage, PoE, I/O) and 18 only by modules (CUDA cores,
+  TTP). A *Modules* sheet and a *Systems* sheet, linked through Relations, would be easier to read and filter. The
+  Facts sheet would stay as it is.
+- **Add a variant (SKU) level.** One row per product works here because each PDF is one product. Real datasheets
+  print several SKUs side by side (32GB | 64GB), so the key should become family → SKU, with values on the SKU.
+- **Make mode a dimension, not a column pair.** Base and Super-mode TOPS are two columns today. With more power
+  modes, the value + condition rows on the Facts sheet should be the source of truth, and the Catalog a view of one
+  mode.
+- **A database at scale.** At thousands of products, SQLite or DuckDB holds the Facts; the Excel becomes an export.
+
 **Agent (from testing with real questions)**
 
 | What went wrong | Why | Fix | Status |
@@ -185,7 +200,28 @@ never gets a value that no rule or person accepted.
 | The model added its own requirement ("PoE budget ≥ 30 W") and so found no fit | Nothing forbade it | Rule 6: only the requirements the user stated | ✅ v2 |
 | Asked about a product that came in a new zip, the agent said its "Radar Interface" was "not stated", though the PDF prints "2x CAN-FD" | `get_source` only looked up names in the field registry; a new attribute name is kept as text, under another key | `get_source` also finds printed names that are not catalog columns yet, and says so. Test added; the same question now answers with page and row | ✅ v2 |
 | A re-run of the eval scored 79%: 8 runs had no answer at all | Azure refused requests ("429: token rate limit exceeded") or timed out; the agent never got to answer, and all 31 answered runs passed | The client retries up to 6 times and waits as Azure asks; the eval runs 3 questions at a time, not 4, and labels a refused request as such. Re-run: 39 / 39 | ✅ v2 |
+| In the recorded Q4 answer, the first line calls the Xavier module's 32 TOPS "(INT8)", but its datasheet prints only "32 TOPS" (the answer's own evidence line says the basis is not stated) | The grounding check verifies numbers, not the labels next to them; the model carried "INT8" over from the box | Open: extend the check to basis labels (INT8, sparse, dense) next to a number. The Demo Pack's short answer does not repeat the label | ⬜ |
 | Q4 once skipped citing the "module inside the box" link | The answer depended on the model | A box-vs-module conflict finding now carries the "built on" link with its own source; the answer cites it. Test added | ✅ v2 |
+
+## 6. What I would automate to do this for many companies
+
+**Already built:** `uv run ingest datasheets.zip` takes a zip of datasheets to a checked catalog and an agent that is
+ready to answer: every file left out is listed with its reason, the build uses no AI, every value and tool is
+checked, the agent is tested on questions generated from the new catalog, and it goes live only if all of that
+passes ([run on a real, messy zip](https://datasheet-catalog-agent.vercel.app/automation/)).
+
+**Where a person still spends the time for each new company, and the plan for each**
+
+| Today a person… | Plan | The rule that stays |
+|---|---|---|
+| writes a reader for each new layout | sort PDFs by layout first; keep a small library of readers (spec table, side-by-side table…); unknown layouts go to a review queue | never crash: a file it cannot read is skipped and reported |
+| maps new printed names to fields ("TDP" → power max) | an LLM suggests `fields.csv` rows once, offline; an engineer approves them | no AI between PDF and Excel |
+| reads the Review sheet | a review queue: conflicts and gaps become tasks for the customer's engineers, and their answers become `corrections.csv` lines | every fix has a reason, a page and a name |
+| checks accuracy by hand | golden values grow from approved corrections; every rebuild is scored, and a new PDF hash triggers a rebuild and a diff | a number on every run: "N of M correct" |
+
+The code is shared across companies; each company gets a small config (`fields.csv`, `corrections.csv`, golden
+values). Business data such as price, stock and lead time is joined by part number from their own systems. More:
+[Catalog design & automation](docs/10-design-and-automation.md).
 
 ## Repo layout
 

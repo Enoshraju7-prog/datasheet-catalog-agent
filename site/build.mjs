@@ -41,6 +41,7 @@ const SITE_URL = (process.env.SITE_URL
   || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : '')).replace(/\/$/, '');
 const SITE_NAME = 'Datasheet → Catalog';
 const CATALOG = 'catalog/nvidia_marketplace_catalog.xlsx';
+const ENG_SITE = 'https://datasheet-catalog-agent.vercel.app/';  // the full engineering record (study theme)
 
 // The site's pages, in reading order. Each markdown file is written for GitHub first; the site only re-dresses it.
 const NAV = [
@@ -74,7 +75,7 @@ const NAV_DOCS = [
     { src: 'site/pack/02-ask-the-agent.md', route: 'agent/', icon: 'message-circle', short: 'Ask the agent' },
   ] },
   { group: 'The demo call', items: [
-    { src: 'site/pack/03-call-plan.md', route: 'call-plan/', icon: 'presentation', short: 'Call plan' },
+    { src: 'site/pack/03-use-cases.md', route: 'use-cases/', icon: 'list-checks', short: 'Use cases' },
     { src: 'site/pack/04-demo-queries.md', route: 'demo-queries/', icon: 'message-square-text', short: 'Demo queries' },
     { src: 'docs/02-questions-and-assumptions.md', route: 'questions/', icon: 'circle-help', short: 'Questions & assumptions' },
   ] },
@@ -368,6 +369,10 @@ function sidebarDocs(active) {
     ${NAV.map((g) => `<div class="sb-group"><p class="sb-h">${esc(g.group)}</p>
       ${pages.filter((p) => p.group === g.group).map(item).join('\n      ')}
     </div>`).join('\n    ')}
+    <div class="sb-group"><p class="sb-h">For the Rapidflare reviewer</p>
+      <a class="sb-link" href="${REPO}" target="_blank" rel="noopener">${icon('git-branch')}<span>Code on GitHub</span>${icon('arrow-up-right', 'sb-ext')}</a>
+      <a class="sb-link" href="${ENG_SITE}whats-new/" target="_blank" rel="noopener">${icon('layers')}<span>Architecture & v2</span>${icon('arrow-up-right', 'sb-ext')}</a>
+    </div>
   </nav>
   <div class="sb-foot">
     <a class="sb-ic" href="${REPO}" target="_blank" rel="noopener" aria-label="The code on GitHub" title="The code on GitHub">${icon('git-branch')}</a>

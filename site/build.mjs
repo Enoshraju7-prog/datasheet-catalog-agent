@@ -54,6 +54,9 @@ const NAV = [
     { src: 'docs/08-limits-and-v2.md', route: 'v2/', icon: 'rocket', tone: 'amber', short: 'Limits & v2' },
     { src: 'docs/09-code-tour.md', route: 'code/', icon: 'folder-tree', tone: 'blue', short: 'Code tour' },
   ] },
+  { group: 'Design & scale', items: [
+    { src: 'docs/10-design-and-automation.md', route: 'design-and-automation/', icon: 'scale', tone: 'mint', short: 'Catalog design & automation' },
+  ] },
 ];
 const ALL = NAV.flatMap((g) => g.items.map((i) => ({ ...i, group: g.group })));
 const ROUTE_OF = Object.fromEntries(ALL.map((i) => [i.src, i.route]));

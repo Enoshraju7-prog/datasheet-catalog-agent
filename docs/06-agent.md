@@ -3,6 +3,12 @@
 > A small agent that answers customer questions using only the catalog. The model chooses which tool to call;
 > the tools read the Excel and return values with their sources; the answer must cite them.
 
+## How it works, in one picture
+
+<!-- fig: agent-loop -->
+
+> **In plain words:** the model is good at understanding a question and writing a clear answer, but it isn't trusted with the facts. It can only ask for a lookup; our code does the lookup, and checks the answer afterwards.
+
 ## The seven tools
 
 All in [`src/agent/tools.py`](../src/agent/tools.py). All read-only.

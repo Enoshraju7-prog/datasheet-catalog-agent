@@ -1,0 +1,56 @@
+<figure class="sf" aria-label="A question goes through either the terminal agent with GPT-5 mini or Claude Desktop; both call the same seven read-only tools, which read the Excel catalog built without AI.">
+<div class="sf-hd"><div><div class="sf-t">One catalog, two ways to ask</div><div class="sf-s">Same toolbox, same Excel, same numbers. Only the "brain" changes.</div></div><div class="sf-pill">V1 · Architecture</div></div>
+<div class="sf-p"><div class="sf-pt">Your question</div><div class="sf-m" style="font-size:13.5px"><span class="sf-n">1</span>"Does the Jetson Orin Nano 8GB give 67 TOPS at 15 W?"</div></div>
+<div class="sf-dn">↓ ask in one of two places ↓</div>
+<div class="sf-2">
+<div class="sf-p"><div class="sf-pt">Lane A · Terminal</div>
+<div class="sf-b y sf-m">$ uv run ask "…"</div>
+<div class="sf-b bl"><b>agent.py</b> (our loop)<small>rules from prompt.py · max 8 steps</small></div>
+<div class="sf-b pk"><b>Brain: GPT-5 mini</b><small>Azure · key in .env · $2 spend cap</small></div>
+<div class="sf-b g"><b>Extras only here</b><small>grounding check on numbers · cost log</small></div>
+<div class="sf-sm sf-m">tools called as plain Python functions</div>
+</div>
+<div class="sf-p"><div class="sf-pt">Lane B · Claude Desktop</div>
+<div class="sf-b y sf-m">Chat · web search off</div>
+<div class="sf-b bl"><b>Claude Desktop</b> (its own loop)<small>gets our rules as server instructions</small></div>
+<div class="sf-b pk"><b>Brain: Claude</b><small>whichever model is picked</small></div>
+<div class="sf-b l"><b>MCP plug</b><small>starts <span class="sf-m">uv run catalog-mcp</span> locally, talks over a pipe</small></div>
+<div class="sf-sm sf-m">config: claude_desktop_config.json</div>
+</div>
+</div>
+<div class="sf-dn"><span class="sf-n">2</span>the brain only ASKS: "run get_source(Orin Nano 8GB, tops_super)" ↓</div>
+<div class="sf-p l"><div class="sf-pt">Zoom · the toolbox (src/agent/tools.py + mcp_server.py)</div>
+<div class="sf-sm" style="margin-bottom:8px">No AI inside. No internet. Read-only. The MCP server is this toolbox plus our rules, wrapped in a plug.</div>
+<div class="sf-4">
+<div class="sf-b"><span class="sf-m">list_fields</span><small>what can be asked</small></div>
+<div class="sf-b"><span class="sf-m">find_products</span><small>filter → matches / not stated</small></div>
+<div class="sf-b"><span class="sf-m">get_product</span><small>all values + links + review</small></div>
+<div class="sf-b"><span class="sf-m">compare_products</span><small>side by side + caveats</small></div>
+<div class="sf-b y hot"><span class="sf-m">get_source ◀ now</span><small>file, page, row, printed text</small></div>
+<div class="sf-b"><span class="sf-m">search_text</span><small>words in printed text</small></div>
+<div class="sf-b"><span class="sf-m">review_findings</span><small>conflicts, EOL, gaps</small></div>
+<div class="sf-b"><span class="sf-m">+ caveats</span><small>Super mode, temperatures, TOPS basis</small></div>
+</div></div>
+<div class="sf-dn"><span class="sf-n">3</span>Python reads the Excel ↓ &nbsp; ↑ <span class="sf-n">4</span>the result goes back to the brain</div>
+<div class="sf-2">
+<div class="sf-p g"><div class="sf-pt">Knowledge · stays on the machine</div>
+<div class="sf-m">catalog/nvidia_marketplace_catalog.xlsx</div>
+<div class="sf-sm" style="margin-top:6px;line-height:1.75"><span class="sf-m">Catalog</span> one row per product<br><span class="sf-m">Facts</span> 591 values + file/page/row<br><span class="sf-m">Relations</span> built on, pin-compatible<br><span class="sf-m">Review</span> 14 findings<br><span class="sf-m">Fields</span> · <span class="sf-m">About</span> registry, hashes</div></div>
+<div class="sf-p"><div class="sf-pt">Built once · no AI</div>
+<div class="sf-b y sf-m">20 PDFs</div>
+<div class="sf-dn" style="margin:2px 0">↓ uv run build-catalog</div>
+<div class="sf-b bl"><small>read tables → registry → parse → summary rules → checks → corrections</small></div>
+<div class="sf-dn" style="margin:2px 0">↓</div>
+<div class="sf-b g sf-m">the Excel (left) · 44/44 golden values</div>
+</div>
+</div>
+<div class="sf-p" style="margin-top:14px"><div class="sf-pt">What the tool really returned</div>
+<div class="sf-term">get_source("Jetson Orin Nano 8GB", "tops_super")<br>→ value <span class="hi">67</span> TOPS · printed "67 TOPS"<br>→ NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf <span class="hi">p.1 row 16</span></div></div>
+<div class="sf-dn">↓ <span class="sf-n">5</span>the brain writes the answer from these results only</div>
+<div class="sf-p g"><div class="sf-pt">The answer you see</div>
+<div><b>No, not at 15 W.</b> 40 TOPS at up to 15 W. 67 TOPS needs Super mode, up to 25 W (NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf p.1).</div>
+<div class="sf-m ok" style="margin-top:6px">✓ numbers not found in tool results: none (Lane A check)</div></div>
+<div class="sf-p pk" style="margin-top:14px"><div class="sf-pt">What leaves the machine</div>
+<div class="sf-sm">Only the question and the small tool results go to the brain (Azure or Anthropic). The whole Excel and the PDFs never leave. The brain can't change the catalog: every tool only reads.</div></div>
+<figcaption class="sf-cap"><b>FIG</b><span>Swap the brain (GPT-5 mini ↔ Claude) and the facts stay the same: both lanes open one read-only toolbox over one Excel built without AI.</span></figcaption>
+</figure>

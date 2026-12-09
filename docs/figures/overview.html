@@ -1,0 +1,28 @@
+<figure class="sf" aria-label="Four layers: 20 PDFs, a six-step pipeline with no AI, a six-sheet Excel catalog, and a seven-tool agent; one value, 67 TOPS, traced through every layer.">
+<div class="sf-hd"><div><div class="sf-t">The whole project on one page</div><div class="sf-s">Four layers. Build them once from top to bottom; ask questions at the bottom.</div></div><div class="sf-pill">V1 · Dec 2026</div></div>
+<div class="sf-2">
+<div class="sf-p"><div class="sf-pt">The four layers</div>
+<div class="sf-b g"><b>1 · Input: 20 datasheet PDFs</b><small>15 NVIDIA modules (1 page) · 5 partner boxes (2 pages)</small></div>
+<div class="sf-dn">↓ table rows + title + summary</div>
+<div class="sf-b l"><b>2 · Pipeline · src/catalog · no AI</b><small>read → summary rules → registry + parse → link → checks → write · <span class="sf-m">uv run build-catalog</span></small></div>
+<div class="sf-dn">↓ 591 values, each with file + page + row</div>
+<div class="sf-b y"><b>3 · One Excel catalog</b><small>Catalog · Facts · Relations · Review · Fields · About</small></div>
+<div class="sf-dn">↓ read-only</div>
+<div class="sf-b bl"><b>4 · Agent · src/agent · AI only here</b><small>7 tools; the model picks one, the tool reads the Excel, the answer cites the page</small></div>
+</div>
+<div class="sf-p"><div class="sf-pt">One value, all the way through</div>
+<pre class="sf-tree">PDF       Orin Nano 8GB · p.1 · row 16
+          "Super mode (TOPS) | 67 TOPS"
+ ├ registry → field <b>tops_super</b>
+ │            <i>number · unit TOPS</i>
+ ├ parse    → <b>67</b>  <i>(unit checked)</i>
+ ├ Fact     → 67 · TOPS · file · p.1 · r16
+ ├ Catalog  → cell 67, hover = source
+ └ Agent    → "67 needs Super mode,
+              up to 25 W (p.1)"</pre>
+<div class="sf-b g sf-m ok">✓ 44/44 hand-checked values · 28 tests</div>
+<div class="sf-b pk sf-m">caught: NRU-120S prints 22 TOPS, its module 32</div>
+</div>
+</div>
+<figcaption class="sf-cap"><b>FIG</b><span>Nothing guesses on the way down. If a value isn't printed, the catalog leaves it empty and says so.</span></figcaption>
+</figure>

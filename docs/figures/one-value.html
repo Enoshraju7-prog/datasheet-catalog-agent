@@ -1,0 +1,27 @@
+<figure class="sf" aria-label="The six pipeline steps, with one printed value, 67 TOPS, followed from the PDF table row to the Excel cell.">
+<div class="sf-hd"><div><div class="sf-t">Follow one number through the pipeline</div><div class="sf-s">Six plain-Python steps. Watch "67 TOPS" go from a PDF table row to an Excel cell.</div></div><div class="sf-pill">No AI · one command</div></div>
+<div class="sf-p g"><div class="sf-pt">Input · printed in the PDF</div>
+<div class="sf-m">Jetson Orin Nano 8GB · page 1 · table row 16</div>
+<div class="sf-b y sf-m">Max AI Performance, Super mode (TOPS) | 67 TOPS</div></div>
+<div class="sf-dn">↓ uv run build-catalog</div>
+<div class="sf-steps">
+<div class="sf-b"><span class="sf-n">1</span>Read<small>pdfplumber follows the table's grid lines · 466 rows</small></div>
+<div class="sf-b"><span class="sf-n">2</span>Summary<small>a few careful text rules: price, part no., "without dGPU"</small></div>
+<div class="sf-b y hot"><span class="sf-n">3</span>Registry + parse<small>printed name → our field; text → number</small></div>
+<div class="sf-b"><span class="sf-n">4</span>Link<small>box → module → family</small></div>
+<div class="sf-b"><span class="sf-n">5</span>Checks<small>conflicts, gaps, EOL → Review</small></div>
+<div class="sf-b"><span class="sf-n">6</span>Write<small>Excel, 6 sheets</small></div>
+</div>
+<div class="sf-2" style="margin-top:12px">
+<div class="sf-p"><div class="sf-pt">Step 3 up close</div>
+<div class="sf-b bl"><small>row in config/fields.csv</small><span class="sf-m">"Max AI Performance, Super mode (TOPS)" → <b>tops_super</b> · number · TOPS</span></div>
+<div class="sf-b bl"><small>parser checks the unit is TOPS, then strips it</small><span class="sf-m">"67 TOPS" → <b>67</b></span></div>
+<div class="sf-b pk"><small>wrong unit or unknown name?</small>never guessed: kept as text and listed on the Review sheet</div>
+</div>
+<div class="sf-p"><div class="sf-pt">What gets saved</div>
+<div class="sf-term">Fact(product="Jetson Orin Nano 8GB",<br>&nbsp;&nbsp;field="tops_super", value=<span class="hi">67</span>, unit="TOPS",<br>&nbsp;&nbsp;file="…Orin_Nano_8GB_datasheet.pdf",<br>&nbsp;&nbsp;page=<span class="hi">1</span>, row=<span class="hi">16</span>, printed="67 TOPS")</div>
+<div class="sf-b y" style="margin-top:10px"><b>Catalog</b> cell = 67, hover note = the source<small>the same 67 is one row on the Facts sheet</small></div>
+</div>
+</div>
+<figcaption class="sf-cap"><b>FIG</b><span>Every value carries its proof from the first step to the last, so anyone can open the PDF at the right page and check it.</span></figcaption>
+</figure>

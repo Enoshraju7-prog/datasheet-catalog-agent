@@ -3,6 +3,12 @@
 > Where v1 falls short, what would break on real datasheets, where an LLM would help, and what I'd build next,
 > both for this customer and for many customers.
 
+## The plan in one picture
+
+<!-- fig: v2-map -->
+
+> **In plain words:** v1 works on 20 tidy sample PDFs. Real datasheets are longer and messier, and a real product would serve many customers. This page lists what breaks, and what I'd build next.
+
 ## Where extraction fell short
 
 → **Summary rules are brittle.** Price, part number, "without dGPU" power, lifecycle year and sparse/dense come from a few regular expressions. A reworded sentence becomes a gap (honest, but a gap).

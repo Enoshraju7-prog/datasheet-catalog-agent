@@ -1,0 +1,19 @@
+<figure class="sf" aria-label="Which Excel sheets are for people and which the agent's tools read, and how one Facts row becomes a tool answer.">
+<div class="sf-hd"><div><div class="sf-t">Six sheets: who reads what</div><div class="sf-s">People look at Catalog. The tools read the four sheets underneath.</div></div><div class="sf-pill">The Excel</div></div>
+<div class="sf-p"><div class="sf-pt">The sheets</div>
+<div class="sf-3">
+<div class="sf-b g"><b>Facts</b> · tools ✓<small>591 values, each with file · page · row · printed text</small></div>
+<div class="sf-b bl"><b>Fields</b> · tools ✓<small>every field: unit, meaning, why it matters</small></div>
+<div class="sf-b l"><b>Relations</b> · tools ✓<small>built on, pin-compatible (29 links)</small></div>
+<div class="sf-b pk"><b>Review</b> · tools ✓<small>14 findings: conflicts, EOL, gaps</small></div>
+<div class="sf-b y"><b>Catalog</b> · people<small>one row per product, 79 columns, filterable; yellow = condition, orange = conflict</small></div>
+<div class="sf-b gr"><b>About</b> · people<small>version, run time, SHA-256 of every PDF</small></div>
+</div></div>
+<div class="sf-dn">↓ one Facts row on its way to an answer</div>
+<div class="sf-3">
+<div class="sf-b g sf-m"><small>Facts row</small>AGX Orin Industrial<br>ttp_max_c · 85 · °C<br>"85 °C" · p.1 · row 10</div>
+<div class="sf-b bl sf-m"><small>our tool returns</small>{"value": 85, "unit": "°C",<br>"source": "…pdf p.1 row 10",<br>"meaning": "module plate, not air"}</div>
+<div class="sf-b y"><small>the answer says</small>Module limit 85 °C at the thermal plate (p.1). That is not the air temperature around the box.</div>
+</div>
+<figcaption class="sf-cap"><b>FIG</b><span>A wide sheet is easy for people; a long one (one value per row) is easy for code. The catalog keeps both, built from the same facts.</span></figcaption>
+</figure>

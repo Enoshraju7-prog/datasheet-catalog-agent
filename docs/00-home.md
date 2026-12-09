@@ -20,6 +20,12 @@ flowchart LR
 → **The agent can only read.** It picks a tool; the tool reads the Excel; the answer must cite the page.
 → **It says "not stated" instead of guessing.** Price, lead time, a missing spec: it says so and suggests who to ask.
 
+## The whole project on one page
+
+<!-- fig: overview -->
+
+> **In plain words:** think of a card catalog for electronics. Twenty product brochures go in; one tidy spreadsheet comes out, and every number in it has a sticky note saying which brochure and which page it came from. Then an assistant answers customer questions by looking things up in that spreadsheet, never from memory.
+
 ## Start here
 
 | If you are… | Read |

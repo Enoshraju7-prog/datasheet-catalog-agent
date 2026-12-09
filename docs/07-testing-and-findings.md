@@ -2,6 +2,8 @@
 
 > How I know the catalog is right, and an honest list of what went wrong with the agent and what I did about it.
 
+> **In plain words:** I tested two things. Is the spreadsheet right? I checked it against 44 values I read by hand from the PDFs. Does the agent answer well? I used the 5 demo questions plus my own, in the terminal and in Claude Desktop. The spreadsheet was right every time. The agent's mistakes were about judgement and wording, and each one is listed below with its fix.
+
 ## Three kinds of checking
 
 | Check | What it proves | Result |
@@ -28,6 +30,8 @@ empty there, and the scorer fails if it guesses.
 | v1 test (Q1) | Hid the two near-miss boxes in a list of 15 modules | `find_products` listed any product with a missing value, even ones that already failed another filter | Only real "possible fits" are listed; test added |
 
 ## Open findings (going into v2)
+
+<!-- fig: q2-trace -->
 
 From testing on 9 Dec, in the terminal and in Claude Desktop:
 

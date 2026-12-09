@@ -14,6 +14,10 @@
 | **Fields** | 88 columns | Anyone new to the file | What each column means, its unit, how many products state it, which question it answers |
 | **About** | — | Auditors | How to read it, version, fingerprint, SHA-256 of each PDF |
 
+<!-- fig: sheets -->
+
+> **In plain words:** same data, two shapes. The wide sheet (one product per row) is for people to filter. The long sheet (one value per row, with its page) is for checking, and it's what the agent reads.
+
 ## Why these choices
 
 **One row per product.** Each PDF describes one product, and every customer question is about products. Variants

@@ -226,6 +226,15 @@ function findClose(tokens, i) {
   return i;
 }
 
+// <!-- fig: name --> in a doc is replaced by docs/figures/name.html (a study-theme picture in plain HTML).
+function injectFigures(html, src) {
+  return html.replace(/<!--\s*fig:\s*([\w-]+)\s*-->/g, (_, name) => {
+    const file = path.join(ROOT, 'docs', 'figures', `${name}.html`);
+    if (!fs.existsSync(file)) { warn(`${src}: missing figure ${name}`); return ''; }
+    return fs.readFileSync(file, 'utf8');
+  });
+}
+
 // Parses one markdown file into title, lede (the > quote or first paragraph under the title), body html and contents.
 function renderDoc(src) {
   const env = { src, images: [], mermaid: false };
@@ -250,7 +259,7 @@ function renderDoc(src) {
   }
   const toc = tokens.filter((t) => t.type === 'heading_open' && (t.tag === 'h2' || t.tag === 'h3'))
     .map((t) => ({ id: t.attrGet('id'), text: t.meta?.text || '', level: t.tag === 'h2' ? 2 : 3 }));
-  const html = polish(md.renderer.render(tokens, md.options, env));
+  const html = injectFigures(polish(md.renderer.render(tokens, md.options, env)), src);
   return { title: title || src, lede, html, toc, mermaid: env.mermaid };
 }
 

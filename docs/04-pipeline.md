@@ -3,6 +3,8 @@
 > Six small steps, one file each, about 950 lines of plain Python. `uv run build-catalog` runs them all.
 > The rule for every step: never guess. A value that can't be read cleanly is kept as printed and reported.
 
+> **In plain words:** the pipeline works like a careful data-entry clerk. It copies each table row from the PDF, writes down exactly where it came from, and puts anything it isn't sure about on a "please check" list instead of guessing.
+
 ## The six steps
 
 | Step | File | What it does | Never does |
@@ -34,6 +36,8 @@
 | Docling and similar | Use AI models for layout, which the brief rules out for the pipeline |
 
 ## An example, end to end
+
+<!-- fig: one-value -->
 
 The Orin Nano 8GB table prints `Max AI Performance, Super mode (TOPS) | 67 TOPS` on page 1, row 16.
 

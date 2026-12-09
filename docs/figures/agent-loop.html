@@ -1,0 +1,20 @@
+<figure class="sf" aria-label="The agent loop: the model asks for a tool, our code runs it, the result goes back, up to eight steps, then the answer is checked.">
+<div class="sf-hd"><div><div class="sf-t">The agent loop, step by step</div><div class="sf-s">The model never touches the Excel. It asks; our code does; it reads what came back.</div></div><div class="sf-pill">src/agent/agent.py</div></div>
+<div class="sf-p y"><div class="sf-pt">Sent to the model</div><div class="sf-sm" style="color:inherit">your question · our 11 rules (prompt.py) · the list of 7 tools and their inputs</div></div>
+<div class="sf-dn">↓</div>
+<div class="sf-2">
+<div class="sf-p bl"><div class="sf-pt">Model: "call a tool"</div>
+<div class="sf-term">find_products([<br>&nbsp;{"field":"temp_min_c","op":"&lt;=","value":-20},<br>&nbsp;{"field":"cooling","op":"contains","value":"Fanless"}])</div></div>
+<div class="sf-p g"><div class="sf-pt">Our Python runs it</div>
+<div class="sf-sm" style="color:inherit">reads Facts → returns matches, "possible fits" and the source of every value. A bad call returns the error, so the model can fix it and try again.</div></div>
+</div>
+<div class="sf-dn">↻ repeat: get_product, compare, get_source… at most 8 steps</div>
+<div class="sf-3">
+<div class="sf-b pk"><b>Step 8 reached?</b><small>tools are switched off; the model must answer with what it has</small></div>
+<div class="sf-b g"><b>Grounding check</b><small>every number in the answer must appear in a tool result (page citations ignored)</small></div>
+<div class="sf-b y"><b>Cost log + cap</b><small>each call logged in runs/llm-calls.jsonl; stops at $2</small></div>
+</div>
+<div class="sf-dn">↓</div>
+<div class="sf-p g"><div class="sf-pt">Answer</div><div>Direct answer first, then short evidence lines, each with (file p.N). Anything unchecked is printed as "numbers not found in tool results" for a person to look at.</div></div>
+<figcaption class="sf-cap"><b>FIG</b><span>Like a microcontroller reading a sensor: the CPU (model) only issues the read; the peripheral (tool) returns the real value. The CPU can't invent the reading.</span></figcaption>
+</figure>

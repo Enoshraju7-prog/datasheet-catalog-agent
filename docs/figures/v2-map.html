@@ -1,0 +1,22 @@
+<figure class="sf" aria-label="The v2 plan: agent fixes from testing, and what changes to serve many customers.">
+<div class="sf-hd"><div><div class="sf-t">From findings to v2</div><div class="sf-s">Every item comes from a real test, not a wish list.</div></div><div class="sf-pill">Future scope</div></div>
+<div class="sf-2">
+<div class="sf-p l"><div class="sf-pt">v2 · the agent</div>
+<div class="sf-b">find_products flags edge values<small>24 V on a 12–24 V input → "possible, check"</small></div>
+<div class="sf-b">return related values automatically<small>one Ethernet port can't power two PoE cameras</small></div>
+<div class="sf-b">a ready citation string on every value<small>so sources survive any client's writing style</small></div>
+<div class="sf-b">label our own estimates<small>"≈138 dense" = our estimate, not the datasheet</small></div>
+<div class="sf-b">smaller replies<small>key fields by default; review_findings(product=…)</small></div>
+<div class="sf-b">an eval set of real questions<small>scored automatically on every change</small></div>
+</div>
+<div class="sf-p g"><div class="sf-pt">v2 · many customers</div>
+<div class="sf-b">per-customer config, shared code<small>fields.csv · corrections.csv · golden values each</small></div>
+<div class="sf-b">a review queue instead of a sheet<small>engineers answer findings; answers become corrections</small></div>
+<div class="sf-b">rebuild when a PDF changes<small>new SHA-256 → rebuild, re-score, show the diff</small></div>
+<div class="sf-b">SQLite / DuckDB at thousands of products<small>the Excel becomes an export</small></div>
+<div class="sf-b">an LLM proposes, rules verify, a person approves<small>for new attribute names and free-text footnotes</small></div>
+<div class="sf-b">real NVIDIA datasheets<small>run v1 on them to see exactly what breaks</small></div>
+</div>
+</div>
+<figcaption class="sf-cap"><b>FIG</b><span>Left: make the answers safer. Right: make the pipeline repeatable for the next customer.</span></figcaption>
+</figure>

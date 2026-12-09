@@ -1,0 +1,14 @@
+<figure class="sf" aria-label="Demo question 2 in Claude Desktop: the four tool calls it made, about 22 KB of tool output, and the verdict on its answer.">
+<div class="sf-hd"><div><div class="sf-t">Testing in Claude Desktop: question 2</div><div class="sf-s">"Compare the AGX Orin 64GB and the AGX Orin Industrial for a factory robot."</div></div><div class="sf-pill">9 Dec · tool trace</div></div>
+<div class="sf-p"><div class="sf-pt">The 4 calls Claude chose</div>
+<div class="sf-row"><span class="sf-m">compare_products</span><span class="sf-b g">Facts → every field for both products</span><span class="sf-m warn">~8 KB</span></div>
+<div class="sf-row"><span class="sf-m">review_findings</span><span class="sf-b pk">Review → all 14 findings, not filtered</span><span class="sf-m warn">~4 KB</span></div>
+<div class="sf-row"><span class="sf-m">get_product ×2</span><span class="sf-b l">Facts + Relations + Review, repeated</span><span class="sf-m warn">~9 KB</span></div>
+<div class="sf-sm" style="margin-top:6px">About 22 KB going into the model. Fine for 20 products; too much for 2,000.</div></div>
+<div class="sf-p" style="margin-top:14px"><div class="sf-pt">Verdict on the answer</div>
+<div class="sf-m ok">✓ every number correct (TTP 80/85 °C · 15–60/15–75 W · 275/248 TOPS)</div>
+<div class="sf-m ok">✓ plate temperature ≠ air temperature · TOPS bases differ · pin-compatible</div>
+<div class="sf-m bad">✗ no (file p.N) sources: the client's writing style beat our rule 2</div>
+<div class="sf-m warn">⚠ "275 sparse ≈ 138 dense" is our rule of thumb, not a datasheet value</div></div>
+<figcaption class="sf-cap"><b>FIG</b><span>The facts were right; the presentation wasn't. Each ✗ and ⚠ became a v2 item.</span></figcaption>
+</figure>

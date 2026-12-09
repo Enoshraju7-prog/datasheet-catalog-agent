@@ -3,6 +3,8 @@
 > Everything the sales rep needs for the 30-minute call with NVIDIA Marketplace: the catalog, the use cases,
 > five demo queries with their real answers, and how to run the call.
 
+> **In plain words:** the sales rep doesn't need to understand the code. They need three things: the spreadsheet, five questions to ask live, and what the agent will answer. All three are on this page.
+
 ## The catalog
 
 **Download:** [nvidia_marketplace_catalog.xlsx](../catalog/nvidia_marketplace_catalog.xlsx)
@@ -33,6 +35,8 @@ How to read it in one minute:
 5. **Know what isn't there.** Price, lead time, unstated specs: it says so and says who to ask.
 
 ## The five demo queries
+
+<!-- fig: three-questions -->
 
 Each one is a different type. The answers are the agent's real, recorded output, with the tools it called and the cost:
 **[read the 5 answers →](../demo/answers.md)**

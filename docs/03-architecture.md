@@ -3,6 +3,12 @@
 > Two separate halves. The pipeline builds the catalog once, with no AI. The agent only reads the finished catalog
 > through seven read-only tools. The "brain" can change (GPT-5 mini or Claude); the facts stay the same.
 
+## The whole picture
+
+<!-- fig: two-lanes -->
+
+> **In plain words:** there are two jobs. Job one turns the PDFs into a spreadsheet: plain code, no AI, done once. Job two answers questions: an AI decides *which lookup* to do, but the lookup itself is plain code reading the spreadsheet. You can swap the AI; the spreadsheet stays the same.
+
 ## The two halves
 
 ```mermaid

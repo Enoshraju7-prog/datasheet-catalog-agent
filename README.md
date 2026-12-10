@@ -5,8 +5,9 @@
 > from that catalog only, with sources.
 
 **Demo Pack for the sales rep:** https://datasheet-catalog-demo-pack.vercel.app  
-**Full engineering record:** https://datasheet-catalog-agent.vercel.app, including [what changed in v2](https://datasheet-catalog-agent.vercel.app/whats-new/) and [the automation, run on a real messy zip](https://datasheet-catalog-agent.vercel.app/automation/)
-**The catalog:** [`catalog/nvidia_marketplace_catalog.xlsx`](catalog/nvidia_marketplace_catalog.xlsx)
+**Videos (about 5 min each):** [Loom 1, solution walkthrough](https://www.loom.com/share/63577d9f24154a9ba0e7e1f24058693a) · [Loom 2, the demo call](https://www.loom.com/share/d596ec68f37448d3a005d54fed9ace2f)  
+**Full engineering record:** https://datasheet-catalog-agent.vercel.app, including [what changed in v2](https://datasheet-catalog-agent.vercel.app/whats-new/) and [the automation, run on a real messy zip](https://datasheet-catalog-agent.vercel.app/automation/)  
+**The catalog:** [`catalog/nvidia_marketplace_catalog.xlsx`](catalog/nvidia_marketplace_catalog.xlsx)  
 **Author:** Enosh RD · Rapidflare Forward Deployed Engineer take-home · v2, December 2026
 
 ## Results (v2)

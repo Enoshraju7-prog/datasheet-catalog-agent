@@ -2,6 +2,14 @@
 
 > Version 1 worked on the 20 datasheets. Version 2 makes it safer and easier to prove: the agent can no longer lose data without saying so, every answer is scored by code, and one command takes a zip of datasheets all the way to a ready agent.
 
+## What did not work, in short
+
+| Part | What did not work | What I did, or would do next |
+|---|---|---|
+| **Pipeline** | I tried a real NVIDIA technical brief. Version 1 crashed on it, because the layout was different. The summary rules are still written for these 20 PDFs. | Now an unknown layout is skipped and reported, never a crash. Next: a small library of readers, one per layout. |
+| **Catalog** | 68% of the Catalog cells are empty, because modules and systems have different specs in one sheet (modules 75% empty, systems 45%). | Split modules and systems into two sheets, and make Super mode a value, not extra columns. |
+| **Agent** | The first test run scored **62%**. Some misses were real bugs: for PoE the datasheet says "Yes", the model asked for "true", so it said nothing fits. Others were my scorer being too strict. | Fixed the bug and added a test; fixed the scorer. Now 39/39. Still open: the number check flags a made-up number but does not block it yet. Next: block it and retry. |
+
 > **In plain words:** v1 answered well when I tested it by hand. In v2 I tested it on purpose, 39 times, with questions that have known answers. That found real bugs. Each one is fixed, and each fix has a test so it cannot come back.
 
 <!-- fig: v2-changes -->

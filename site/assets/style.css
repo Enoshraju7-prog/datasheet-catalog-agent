@@ -694,16 +694,16 @@ body.search-open{overflow:hidden}
 :root[data-theme="dark"] .foot{border-top:1px solid var(--g-hair)}
 :root[data-theme="dark"] .fig-frame,:root[data-theme="dark"] .preview-img{border:1px solid var(--g-hair);border-radius:20px}
 
-/* dark: smaller type, Grok's sizes (h1 36, lede 17, body 15, sidebar 14) */
-:root[data-theme="dark"] body{font-size:15px;line-height:1.6}
-:root[data-theme="dark"] h1{font-size:clamp(28px,3vw,36px);line-height:1.06}
-:root[data-theme="dark"] .hero .lede,:root[data-theme="dark"] .lede{font-size:16px}
-:root[data-theme="dark"] .prose{font-size:15px;line-height:1.65}
-:root[data-theme="dark"] .prose h2,:root[data-theme="dark"] .hsec-h h2{font-size:22px}
-:root[data-theme="dark"] .prose h3{font-size:17px}
-:root[data-theme="dark"] .stat b{font-size:34px}
-:root[data-theme="dark"] .ccard-t{font-size:16px}
-:root[data-theme="dark"] .ccard-d{font-size:13.5px}
-:root[data-theme="dark"] th,:root[data-theme="dark"] td{font-size:13.5px}
-:root[data-theme="dark"] .sb-link,:root[data-theme="dark"] .sb-home{font-size:13.5px}
-:root[data-theme="dark"] .sb-h,:root[data-theme="dark"] .sb-drop>summary{font-size:13.5px}
+/* both modes: smaller type, Grok's sizes (h1 36, lede 16, body 15, sidebar 13.5). Sizes only; each mode keeps its own look */
+:root[data-theme] body{font-size:15px;line-height:1.6}
+:root[data-theme] h1{font-size:clamp(28px,3vw,36px);line-height:1.06}
+:root[data-theme] .hero .lede,:root[data-theme] .lede{font-size:16px}
+:root[data-theme] .prose{font-size:15px;line-height:1.65}
+:root[data-theme] .prose h2,:root[data-theme] .hsec-h h2{font-size:22px}
+:root[data-theme] .prose h3{font-size:17px}
+:root[data-theme] .stat b{font-size:34px}
+:root[data-theme] .ccard-t{font-size:16px}
+:root[data-theme] .ccard-d{font-size:13.5px}
+:root[data-theme] th,:root[data-theme] td{font-size:13.5px}
+:root[data-theme] .sb-link,:root[data-theme] .sb-home{font-size:13.5px}
+:root[data-theme] .sb-h,:root[data-theme] .sb-drop>summary{font-size:13.5px}
